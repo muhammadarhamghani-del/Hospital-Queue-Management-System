@@ -1,0 +1,1137 @@
+Microsoft (R) Macro Assembler Version 14.51.36257.0	    12/20/26 11:03:20
+c:\Users\arham\Desktop\COAL Project\Hospital_Queue_Management_System\01_Source_Code\Hospital_Queue_Management.asm  Page 1 - 1
+
+
+				; ============================================================================
+				;  Project    : Hospital Queue Management System
+				;  Course     : Computer Organization and Assembly Language (CS-226L)
+				;  University : Air University, Islamabad
+				;  Instructor : Wahab Ali
+				;  Section    : BS-CS 3C (BSCS-3-C)
+				;  Simulator  : emu8086 v4.08 (16-bit 8086, DOS Interrupts INT 21h)
+				;  Language   : 8086 Assembly Language
+				;
+				;  Team Members:
+				;    1. Muhammad Arham Ghani  (2501270) - Queue logic & priority (CALL_NEXT)
+				;    2. Mubeen Amjad          (2501261) - Registration & validation (ADD_PATIENT)
+				;    3. Sharjeel Ahmed        (2501234) - Menu & display (MAIN, PRINT_STR, PRINT_NUM)
+				;    4. Aymal Khan Niazi      (2501231) - Errors, SHOW_QUEUES, circular indexing, testing
+				;
+				;  NOTE ON IRVINE LIBRARY COMPATIBILITY:
+				;    Irvine32 (Win32) is incompatible with 16-bit 8086 / emu8086.
+				;    Irvine16 requires MASM + LINK16 external .lib linking, which emu8086's
+				;    integrated assembler does not support. Per the approved proposal
+				;    (Section 6: "no external libraries", DOS interrupts INT 21h), this
+				;    primary source uses pure 8086 + INT 21h procedures modeled cleanly
+				;    for direct assembly and execution inside emu8086.
+				;    An optional Irvine16 MASM reference version is provided separately in:
+				;      01_Source_Code/Optional_Irvine16_Reference/
+				; ============================================================================
+				
+				.MODEL SMALL
+				.STACK 100h
+				
+ 0000				.DATA
+				    ; --- Constants ---
+ = 000A				    MAX_SIZE        EQU 10          ; Maximum patients per circular queue
+ = 0063				    MAX_TOKEN       EQU 99          ; Token numbers wrap from 99 back to 1
+				
+				    ; --- Circular Queue Arrays (10 bytes each) ---
+ 0000  000A [			    emerg_queue     DB 10 DUP(0)    ; Waiting Emergency patient tokens
+        00
+       ]
+ 000A  000A [			    normal_queue    DB 10 DUP(0)    ; Waiting Normal patient tokens
+        00
+       ]
+				
+				    ; --- Circular Queue Pointers and Counters ---
+ 0014 00			    emerg_head      DB 0            ; FRONT index of Emergency queue (0-9)
+ 0015 00			    emerg_rear      DB 0            ; REAR index (next insert pos, 0-9)
+ 0016 00			    emerg_count     DB 0            ; Active Emergency patient count (0-10)
+				
+ 0017 00			    normal_head     DB 0            ; FRONT index of Normal queue (0-9)
+ 0018 00			    normal_rear     DB 0            ; REAR index (next insert pos, 0-9)
+ 0019 00			    normal_count    DB 0            ; Active Normal patient count (0-10)
+				
+				    ; --- Token & Statistics ---
+ 001A 01			    next_token      DB 1            ; Next candidate token number (1-99)
+ 001B 00			    issued_token    DB 0            ; Most recently issued token
+ 001C 00			    total_served    DB 0            ; Total patients called/served
+ 001D 00			    temp_count      DB 0            ; Scratch variable for loop iteration
+ 001E 00			    temp_index      DB 0            ; Scratch variable for circular index
+				
+				    ; --- Formatting / UI Strings ($-terminated for INT 21h, AH=09h) ---
+ 001F 0D 0A 24			    newline         DB 0Dh, 0Ah, '$'
+				
+ 0022 3D 3D 3D 3D 3D 3D		    banner_top      DB '==================================================', 0Dh, 0Ah
+       3D 3D 3D 3D 3D 3D
+       3D 3D 3D 3D 3D 3D
+       3D 3D 3D 3D 3D 3D
+       3D 3D 3D 3D 3D 3D
+       3D 3D 3D 3D 3D 3D
+       3D 3D 3D 3D 3D 3D
+       3D 3D 3D 3D 3D 3D
+       3D 3D 0D 0A
+ 0056  20 20 20 20 20 20	                    DB '      AIR UNIVERSITY - HOSPITAL QUEUE SYSTEM      ', 0Dh, 0Ah
+       41 49 52 20 55 4E
+       49 56 45 52 53 49
+       54 59 20 2D 20 48
+       4F 53 50 49 54 41
+       4C 20 51 55 45 55
+       45 20 53 59 53 54
+       45 4D 20 20 20 20
+       20 20 0D 0A
+ 008A  20 20 20 20 20 20	                    DB '           CS-226L COAL Lab | 8086 ASM            ', 0Dh, 0Ah
+       20 20 20 20 20 43
+       53 2D 32 32 36 4C
+       20 43 4F 41 4C 20
+       4C 61 62 20 7C 20
+       38 30 38 36 20 41
+       53 4D 20 20 20 20
+       20 20 20 20 20 20
+       20 20 0D 0A
+ 00BE  3D 3D 3D 3D 3D 3D	                    DB '==================================================', 0Dh, 0Ah, '$'
+       3D 3D 3D 3D 3D 3D
+       3D 3D 3D 3D 3D 3D
+       3D 3D 3D 3D 3D 3D
+       3D 3D 3D 3D 3D 3D
+       3D 3D 3D 3D 3D 3D
+       3D 3D 3D 3D 3D 3D
+       3D 3D 3D 3D 3D 3D
+       3D 3D 0D 0A 24
+				
+ 00F3 0D 0A			    menu_text       DB 0Dh, 0Ah
+ 00F5  2D 2D 2D 2D 2D 2D	                    DB '-------------------- MAIN MENU -------------------', 0Dh, 0Ah
+       2D 2D 2D 2D 2D 2D
+       2D 2D 2D 2D 2D 2D
+       2D 2D 20 4D 41 49
+       4E 20 4D 45 4E 55
+       20 2D 2D 2D 2D 2D
+       2D 2D 2D 2D 2D 2D
+       2D 2D 2D 2D 2D 2D
+       2D 2D 0D 0A
+ 0129  20 20 31 2E 20 52	                    DB '  1. Register Patient', 0Dh, 0Ah
+       65 67 69 73 74 65
+       72 20 50 61 74 69
+       65 6E 74 0D 0A
+ 0140  20 20 32 2E 20 43	                    DB '  2. Call Next Patient', 0Dh, 0Ah
+       61 6C 6C 20 4E 65
+       78 74 20 50 61 74
+       69 65 6E 74 0D 0A
+ 0158  20 20 33 2E 20 56	                    DB '  3. View Waiting Queues', 0Dh, 0Ah
+       69 65 77 20 57 61
+       69 74 69 6E 67 20
+       51 75 65 75 65 73
+       0D 0A
+ 0172  20 20 34 2E 20 45	                    DB '  4. Exit', 0Dh, 0Ah
+       78 69 74 0D 0A
+ 017D  2D 2D 2D 2D 2D 2D	                    DB '--------------------------------------------------', 0Dh, 0Ah
+       2D 2D 2D 2D 2D 2D
+       2D 2D 2D 2D 2D 2D
+       2D 2D 2D 2D 2D 2D
+       2D 2D 2D 2D 2D 2D
+       2D 2D 2D 2D 2D 2D
+       2D 2D 2D 2D 2D 2D
+       2D 2D 2D 2D 2D 2D
+       2D 2D 0D 0A
+ 01B1  45 6E 74 65 72 20	                    DB 'Enter your choice (1-4): $'
+       79 6F 75 72 20 63
+       68 6F 69 63 65 20
+       28 31 2D 34 29 3A
+       20 24
+				
+				    ; --- Registration Strings ---
+ 01CB 0D 0A 2D 2D 2D 20		    reg_title       DB 0Dh, 0Ah, '--- PATIENT REGISTRATION ---', 0Dh, 0Ah, '$'
+       50 41 54 49 45 4E
+       54 20 52 45 47 49
+       53 54 52 41 54 49
+       4F 4E 20 2D 2D 2D
+       0D 0A 24
+ 01EC 53 65 6C 65 63 74		    prompt_prio     DB 'Select Priority [E = Emergency, N = Normal]: $'
+       20 50 72 69 6F 72
+       69 74 79 20 5B 45
+       20 3D 20 45 6D 65
+       72 67 65 6E 63 79
+       2C 20 4E 20 3D 20
+       4E 6F 72 6D 61 6C
+       5D 3A 20 24
+ 021A 0D 0A 5B 45 52 52		    msg_inv_prio    DB 0Dh, 0Ah, '[ERROR] Invalid priority! Please enter E or N.', 0Dh, 0Ah, '$'
+       4F 52 5D 20 49 6E
+       76 61 6C 69 64 20
+       70 72 69 6F 72 69
+       74 79 21 20 50 6C
+       65 61 73 65 20 65
+       6E 74 65 72 20 45
+       20 6F 72 20 4E 2E
+       0D 0A 24
+ 024D 0D 0A 5B 53 55 43		    msg_reg_ok      DB 0Dh, 0Ah, '[SUCCESS] Patient registered!', 0Dh, 0Ah, '$'
+       43 45 53 53 5D 20
+       50 61 74 69 65 6E
+       74 20 72 65 67 69
+       73 74 65 72 65 64
+       21 0D 0A 24
+ 026F 20 20 54 6F 6B 65		    msg_tok_label   DB '  Token Number : $'
+       6E 20 4E 75 6D 62
+       65 72 20 3A 20 24
+ 0281 20 20 50 72 69 6F		    msg_prio_emerg  DB '  Priority     : EMERGENCY', 0Dh, 0Ah, '$'
+       72 69 74 79 20 20
+       20 20 20 3A 20 45
+       4D 45 52 47 45 4E
+       43 59 0D 0A 24
+ 029E 20 20 50 72 69 6F		    msg_prio_norm   DB '  Priority     : NORMAL', 0Dh, 0Ah, '$'
+       72 69 74 79 20 20
+       20 20 20 3A 20 4E
+       4F 52 4D 41 4C 0D
+       0A 24
+ 02B8 20 20 51 75 65 75		    msg_qcount_lbl  DB '  Queue Count  : $'
+       65 20 43 6F 75 6E
+       74 20 20 3A 20 24
+ 02CA 20 2F 20 31 30 0D		    msg_of_ten      DB ' / 10', 0Dh, 0Ah, '$'
+       0A 24
+ 02D2 20 20 46 52 4F 4E		    msg_front_lbl   DB '  FRONT Index  : $'
+       54 20 49 6E 64 65
+       78 20 20 3A 20 24
+ 02E4 20 20 20 52 45 41		    msg_rear_lbl    DB '   REAR Index : $'
+       52 20 49 6E 64 65
+       78 20 3A 20 24
+				
+ 02F5 0D 0A 5B 46 55 4C		    msg_emerg_full  DB 0Dh, 0Ah, '[FULL] Emergency queue is full (10/10)! No token added.', 0Dh, 0Ah, '$'
+       4C 5D 20 45 6D 65
+       72 67 65 6E 63 79
+       20 71 75 65 75 65
+       20 69 73 20 66 75
+       6C 6C 20 28 31 30
+       2F 31 30 29 21 20
+       4E 6F 20 74 6F 6B
+       65 6E 20 61 64 64
+       65 64 2E 0D 0A 24
+ 0331 0D 0A 5B 46 55 4C		    msg_norm_full   DB 0Dh, 0Ah, '[FULL] Normal queue is full (10/10)! No token added.', 0Dh, 0Ah, '$'
+       4C 5D 20 4E 6F 72
+       6D 61 6C 20 71 75
+       65 75 65 20 69 73
+       20 66 75 6C 6C 20
+       28 31 30 2F 31 30
+       29 21 20 4E 6F 20
+       74 6F 6B 65 6E 20
+       61 64 64 65 64 2E
+       0D 0A 24
+ 036A 0D 0A 5B 46 55 4C		    msg_all_full    DB 0Dh, 0Ah, '[FULL] Both queues are full! No unique token available.', 0Dh, 0Ah, '$'
+       4C 5D 20 42 6F 74
+       68 20 71 75 65 75
+       65 73 20 61 72 65
+       20 66 75 6C 6C 21
+       20 4E 6F 20 75 6E
+       69 71 75 65 20 74
+       6F 6B 65 6E 20 61
+       76 61 69 6C 61 62
+       6C 65 2E 0D 0A 24
+				
+				    ; --- Call Next Strings ---
+ 03A6 0D 0A 2D 2D 2D 20		    call_title      DB 0Dh, 0Ah, '--- CALL NEXT PATIENT ---', 0Dh, 0Ah, '$'
+       43 41 4C 4C 20 4E
+       45 58 54 20 50 41
+       54 49 45 4E 54 20
+       2D 2D 2D 0D 0A 24
+ 03C4 5B 4E 4F 57 20 53		    msg_now_serving DB '[NOW SERVING] Token #$'
+       45 52 56 49 4E 47
+       5D 20 54 6F 6B 65
+       6E 20 23 24
+ 03DA 20 20 5B 50 72 69		    msg_tag_emerg   DB '  [Priority: EMERGENCY]', 0Dh, 0Ah, '$'
+       6F 72 69 74 79 3A
+       20 45 4D 45 52 47
+       45 4E 43 59 5D 0D
+       0A 24
+ 03F4 20 20 5B 50 72 69		    msg_tag_norm    DB '  [Priority: NORMAL]', 0Dh, 0Ah, '$'
+       6F 72 69 74 79 3A
+       20 4E 4F 52 4D 41
+       4C 5D 0D 0A 24
+ 040B 5B 49 4E 46 4F 5D		    msg_no_patients DB '[INFO] No patients waiting.', 0Dh, 0Ah, '$'
+       20 4E 6F 20 70 61
+       74 69 65 6E 74 73
+       20 77 61 69 74 69
+       6E 67 2E 0D 0A 24
+ 0429 20 20 52 65 6D 61		    msg_rem_lbl     DB '  Remaining in queue: $'
+       69 6E 69 6E 67 20
+       69 6E 20 71 75 65
+       75 65 3A 20 24
+				
+				    ; --- View Queues Strings ---
+ 0440 0D 0A 2D 2D 2D 20		    view_title      DB 0Dh, 0Ah, '--- WAITING QUEUES (FIFO ORDER) ---', 0Dh, 0Ah, '$'
+       57 41 49 54 49 4E
+       47 20 51 55 45 55
+       45 53 20 28 46 49
+       46 4F 20 4F 52 44
+       45 52 29 20 2D 2D
+       2D 0D 0A 24
+ 0468 45 6D 65 72 67 65		    lbl_emerg_q     DB 'Emergency Queue (Count: $'
+       6E 63 79 20 51 75
+       65 75 65 20 28 43
+       6F 75 6E 74 3A 20
+       24
+ 0481 4E 6F 72 6D 61 6C		    lbl_norm_q      DB 'Normal Queue    (Count: $'
+       20 51 75 65 75 65
+       20 20 20 20 28 43
+       6F 75 6E 74 3A 20
+       24
+ 049A 2F 31 30 20 7C 20		    lbl_q_mid       DB '/10 | F:$'
+       46 3A 24
+ 04A3 20 52 3A 24		    lbl_q_rear      DB ' R:$'
+ 04A7 29 3A 20 24		    lbl_q_end       DB '): $'
+ 04AB 5B 45 6D 70 74 79		    msg_empty       DB '[Empty]$'
+       5D 24
+ 04B3 20 24			    msg_space       DB ' $'
+ 04B5 0D 0A 54 6F 74 61		    lbl_served      DB 0Dh, 0Ah, 'Total Patients Served: $'
+       6C 20 50 61 74 69
+       65 6E 74 73 20 53
+       65 72 76 65 64 3A
+       20 24
+				
+				    ; --- General Error / Prompt / Exit Strings ---
+ 04CF 0D 0A 5B 45 52 52		    msg_inv_choice  DB 0Dh, 0Ah, '[ERROR] Invalid choice! Please press 1, 2, 3, or 4.', 0Dh, 0Ah, '$'
+       4F 52 5D 20 49 6E
+       76 61 6C 69 64 20
+       63 68 6F 69 63 65
+       21 20 50 6C 65 61
+       73 65 20 70 72 65
+       73 73 20 31 2C 20
+       32 2C 20 33 2C 20
+       6F 72 20 34 2E 0D
+       0A 24
+ 0507 0D 0A 50 72 65 73		    msg_press_key   DB 0Dh, 0Ah, 'Press any key to return to Main Menu...$'
+       73 20 61 6E 79 20
+       6B 65 79 20 74 6F
+       20 72 65 74 75 72
+       6E 20 74 6F 20 4D
+       61 69 6E 20 4D 65
+       6E 75 2E 2E 2E 24
+ 0531 0D 0A			    msg_exit        DB 0Dh, 0Ah
+ 0533  3D 3D 3D 3D 3D 3D	                    DB '==================================================', 0Dh, 0Ah
+       3D 3D 3D 3D 3D 3D
+       3D 3D 3D 3D 3D 3D
+       3D 3D 3D 3D 3D 3D
+       3D 3D 3D 3D 3D 3D
+       3D 3D 3D 3D 3D 3D
+       3D 3D 3D 3D 3D 3D
+       3D 3D 3D 3D 3D 3D
+       3D 3D 0D 0A
+ 0567  20 20 54 68 61 6E	                    DB '  Thank you for using Hospital Queue System.      ', 0Dh, 0Ah
+       6B 20 79 6F 75 20
+       66 6F 72 20 75 73
+       69 6E 67 20 48 6F
+       73 70 69 74 61 6C
+       20 51 75 65 75 65
+       20 53 79 73 74 65
+       6D 2E 20 20 20 20
+       20 20 0D 0A
+ 059B  20 20 53 65 73 73	                    DB '  Session ended cleanly.                          ', 0Dh, 0Ah
+       69 6F 6E 20 65 6E
+       64 65 64 20 63 6C
+       65 61 6E 6C 79 2E
+       20 20 20 20 20 20
+       20 20 20 20 20 20
+       20 20 20 20 20 20
+       20 20 20 20 20 20
+       20 20 0D 0A
+ 05CF  3D 3D 3D 3D 3D 3D	                    DB '==================================================', 0Dh, 0Ah, '$'
+       3D 3D 3D 3D 3D 3D
+       3D 3D 3D 3D 3D 3D
+       3D 3D 3D 3D 3D 3D
+       3D 3D 3D 3D 3D 3D
+       3D 3D 3D 3D 3D 3D
+       3D 3D 3D 3D 3D 3D
+       3D 3D 3D 3D 3D 3D
+       3D 3D 0D 0A 24
+				
+ 0000				.CODE
+				; ============================================================================
+				;  MAIN PROCEDURE - Program Entry Point & Main Menu Loop
+				; ============================================================================
+ 0000				MAIN PROC
+ 0000  B8 ---- R		    MOV AX, @DATA               ; Load data segment address into AX
+ 0003  8E D8			    MOV DS, AX                  ; Initialize DS register
+				
+ 0005				MAIN_LOOP:
+ 0005  E8 004F			    CALL CLEAR_SCREEN           ; Clear screen for a clean menu frame
+ 0008  E8 009F			    CALL PRINT_HEADER           ; Display university/project banner
+ 000B  E8 00A6			    CALL PRINT_MENU             ; Display options 1-4 and prompt
+				
+ 000E  E8 005F			    CALL READ_CHAR              ; Read single keystroke into AL
+ 0011  50			    PUSH AX                     ; Save choice character
+ 0012  E8 0051			    CALL PRINT_NEWLINE          ; Move to next line after echo
+ 0015  58			    POP AX                      ; Restore choice character
+				
+ 0016  3C 31			    CMP AL, '1'                 ; Option 1: Register Patient
+ 0018  74 18			    JE DO_REGISTER
+ 001A  3C 32			    CMP AL, '2'                 ; Option 2: Call Next Patient
+ 001C  74 1C			    JE DO_CALL_NEXT
+ 001E  3C 33			    CMP AL, '3'                 ; Option 3: View Waiting Queues
+ 0020  74 20			    JE DO_VIEW_QUEUES
+ 0022  3C 34			    CMP AL, '4'                 ; Option 4: Exit Program
+ 0024  74 24			    JE DO_EXIT
+				
+				    ; Any other key -> Invalid menu choice
+ 0026  8D 16 04CF R		    LEA DX, msg_inv_choice
+ 002A  E8 0032			    CALL PRINT_STR
+ 002D  E8 0045			    CALL WAIT_KEY
+ 0030  EB D3			    JMP MAIN_LOOP
+				
+ 0032				DO_REGISTER:
+ 0032  E8 0118			    CALL ADD_PATIENT
+ 0035  E8 003D			    CALL WAIT_KEY
+ 0038  EB CB			    JMP MAIN_LOOP
+				
+ 003A				DO_CALL_NEXT:
+ 003A  E8 0261			    CALL CALL_NEXT
+ 003D  E8 0035			    CALL WAIT_KEY
+ 0040  EB C3			    JMP MAIN_LOOP
+				
+ 0042				DO_VIEW_QUEUES:
+ 0042  E8 0317			    CALL SHOW_QUEUES
+ 0045  E8 002D			    CALL WAIT_KEY
+ 0048  EB BB			    JMP MAIN_LOOP
+				
+ 004A				DO_EXIT:
+ 004A  8D 16 0531 R		    LEA DX, msg_exit
+ 004E  E8 000E			    CALL PRINT_STR
+				
+ 0051  B4 4C			    MOV AH, 4Ch                 ; DOS terminate program function
+ 0053  B0 00			    MOV AL, 00h                 ; Return exit code 0
+ 0055  CD 21			    INT 21h
+ 0057				MAIN ENDP
+				
+				; ============================================================================
+				;  CLEAR_SCREEN - Clears the 80x25 text console using BIOS INT 10h
+				; ============================================================================
+ 0057				CLEAR_SCREEN PROC
+ 0057  50			    PUSH AX
+ 0058  B8 0003			    MOV AX, 0003h               ; AH=00h Set Video Mode, AL=03h 80x25 color text
+ 005B  CD 10			    INT 10h
+ 005D  58			    POP AX
+ 005E  C3			    RET
+ 005F				CLEAR_SCREEN ENDP
+				
+				; ============================================================================
+				;  PRINT_STR - Prints a "$"-terminated string pointed to by DX
+				;  Uses: DOS INT 21h, AH=09h
+				; ============================================================================
+ 005F				PRINT_STR PROC
+ 005F  50			    PUSH AX
+ 0060  B4 09			    MOV AH, 09h
+ 0062  CD 21			    INT 21h
+ 0064  58			    POP AX
+ 0065  C3			    RET
+ 0066				PRINT_STR ENDP
+				
+				; ============================================================================
+				;  PRINT_NEWLINE - Prints Carriage Return + Line Feed (0Dh, 0Ah)
+				; ============================================================================
+ 0066				PRINT_NEWLINE PROC
+ 0066  52			    PUSH DX
+ 0067  8D 16 001F R		    LEA DX, newline
+ 006B  E8 FFF1			    CALL PRINT_STR
+ 006E  5A			    POP DX
+ 006F  C3			    RET
+ 0070				PRINT_NEWLINE ENDP
+				
+				; ============================================================================
+				;  READ_CHAR - Reads one character with echo from keyboard
+				;  Uses: DOS INT 21h, AH=01h | Output: AL = ASCII character
+				; ============================================================================
+ 0070				READ_CHAR PROC
+ 0070  B4 01			    MOV AH, 01h
+ 0072  CD 21			    INT 21h
+ 0074  C3			    RET
+ 0075				READ_CHAR ENDP
+				
+				; ============================================================================
+				;  WAIT_KEY - Pauses execution until user presses any key (no echo)
+				;  Uses: DOS INT 21h, AH=07h
+				; ============================================================================
+ 0075				WAIT_KEY PROC
+ 0075  50			    PUSH AX
+ 0076  52			    PUSH DX
+ 0077  8D 16 0507 R		    LEA DX, msg_press_key
+ 007B  E8 FFE1			    CALL PRINT_STR
+ 007E  B4 07			    MOV AH, 07h                 ; Read char without echo
+ 0080  CD 21			    INT 21h
+ 0082  5A			    POP DX
+ 0083  58			    POP AX
+ 0084  C3			    RET
+ 0085				WAIT_KEY ENDP
+				
+				; ============================================================================
+				;  PRINT_NUM - Converts unsigned 8-bit number in AL (0-99) to decimal digits
+				;  Uses: DIV by 10, DOS INT 21h, AH=02h
+				; ============================================================================
+ 0085				PRINT_NUM PROC
+ 0085  50			    PUSH AX
+ 0086  53			    PUSH BX
+ 0087  52			    PUSH DX
+				
+ 0088  B4 00			    MOV AH, 0                   ; Clear high byte so AX = AL
+ 008A  B3 0A			    MOV BL, 10                  ; Divisor = 10
+ 008C  F6 F3			    DIV BL                      ; AL = quotient (tens), AH = remainder (ones)
+				
+ 008E  8A FC			    MOV BH, AH                  ; Save ones digit in BH
+ 0090  3C 00			    CMP AL, 0                   ; Skip leading zero if number < 10
+ 0092  74 08			    JE PRINT_ONES
+				
+ 0094  04 30			    ADD AL, '0'                 ; Convert tens digit to ASCII
+ 0096  8A D0			    MOV DL, AL
+ 0098  B4 02			    MOV AH, 02h
+ 009A  CD 21			    INT 21h
+				
+ 009C				PRINT_ONES:
+ 009C  8A C7			    MOV AL, BH                  ; Restore ones digit
+ 009E  04 30			    ADD AL, '0'                 ; Convert ones digit to ASCII
+ 00A0  8A D0			    MOV DL, AL
+ 00A2  B4 02			    MOV AH, 02h
+ 00A4  CD 21			    INT 21h
+				
+ 00A6  5A			    POP DX
+ 00A7  5B			    POP BX
+ 00A8  58			    POP AX
+ 00A9  C3			    RET
+ 00AA				PRINT_NUM ENDP
+				
+				; ============================================================================
+				;  PRINT_HEADER - Prints project title banner
+				; ============================================================================
+ 00AA				PRINT_HEADER PROC
+ 00AA  52			    PUSH DX
+ 00AB  8D 16 0022 R		    LEA DX, banner_top
+ 00AF  E8 FFAD			    CALL PRINT_STR
+ 00B2  5A			    POP DX
+ 00B3  C3			    RET
+ 00B4				PRINT_HEADER ENDP
+				
+				; ============================================================================
+				;  PRINT_MENU - Prints the 4-option main menu
+				; ============================================================================
+ 00B4				PRINT_MENU PROC
+ 00B4  52			    PUSH DX
+ 00B5  8D 16 00F3 R		    LEA DX, menu_text
+ 00B9  E8 FFA3			    CALL PRINT_STR
+ 00BC  5A			    POP DX
+ 00BD  C3			    RET
+ 00BE				PRINT_MENU ENDP
+				
+				; ============================================================================
+				;  MOD_10 - Computes AL = AL mod 10 (keeps circular queue indices in 0-9)
+				; ============================================================================
+ 00BE				MOD_10 PROC
+ 00BE  53			    PUSH BX
+ 00BF  B4 00			    MOV AH, 0
+ 00C1  B3 0A			    MOV BL, MAX_SIZE            ; BL = 10
+ 00C3  F6 F3			    DIV BL                      ; AH = remainder (0..9)
+ 00C5  8A C4			    MOV AL, AH                  ; Return remainder in AL
+ 00C7  5B			    POP BX
+ 00C8  C3			    RET
+ 00C9				MOD_10 ENDP
+				
+				; ============================================================================
+				;  IS_TOKEN_ACTIVE - Checks if token in AL is already waiting in either queue
+				;  Output: CF = 1 if duplicate (already waiting), CF = 0 if unique
+				; ============================================================================
+ 00C9				IS_TOKEN_ACTIVE PROC
+ 00C9  50			    PUSH AX
+ 00CA  53			    PUSH BX
+ 00CB  51			    PUSH CX
+ 00CC  52			    PUSH DX
+ 00CD  56			    PUSH SI
+				
+ 00CE  8A D0			    MOV DL, AL                  ; DL = candidate token to check
+				
+				    ; --- Check Emergency Queue ---
+ 00D0  8A 0E 0016 R		    MOV CL, emerg_count
+ 00D4  B5 00			    MOV CH, 0
+ 00D6  83 F9 00			    CMP CX, 0
+ 00D9  74 1C			    JE CHECK_NORM_DUP
+				
+ 00DB  A0 0014 R		    MOV AL, emerg_head
+ 00DE  A2 001E R		    MOV temp_index, AL
+ 00E1				EMERG_DUP_LOOP:
+ 00E1  A0 001E R		    MOV AL, temp_index
+ 00E4  E8 FFD7			    CALL MOD_10
+ 00E7  B4 00			    MOV AH, 0
+ 00E9  8B F0			    MOV SI, AX
+ 00EB  38 94 0000 R		    CMP emerg_queue[SI], DL     ; Compare queue item with candidate token
+ 00EF  74 30			    JE TOKEN_FOUND_DUP
+				
+ 00F1  FE 06 001E R		    INC temp_index
+ 00F5  E2 EA			    LOOP EMERG_DUP_LOOP
+				
+ 00F7				CHECK_NORM_DUP:
+ 00F7  8A 0E 0019 R		    MOV CL, normal_count
+ 00FB  B5 00			    MOV CH, 0
+ 00FD  83 F9 00			    CMP CX, 0
+ 0100  74 1C			    JE TOKEN_UNIQUE
+				
+ 0102  A0 0017 R		    MOV AL, normal_head
+ 0105  A2 001E R		    MOV temp_index, AL
+ 0108				NORM_DUP_LOOP:
+ 0108  A0 001E R		    MOV AL, temp_index
+ 010B  E8 FFB0			    CALL MOD_10
+ 010E  B4 00			    MOV AH, 0
+ 0110  8B F0			    MOV SI, AX
+ 0112  38 94 000A R		    CMP normal_queue[SI], DL
+ 0116  74 09			    JE TOKEN_FOUND_DUP
+				
+ 0118  FE 06 001E R		    INC temp_index
+ 011C  E2 EA			    LOOP NORM_DUP_LOOP
+				
+ 011E				TOKEN_UNIQUE:
+ 011E  F8			    CLC                         ; Clear carry flag (unique)
+ 011F  EB 01			    JMP DUP_DONE
+				
+ 0121				TOKEN_FOUND_DUP:
+ 0121  F9			    STC                         ; Set carry flag (duplicate)
+				
+ 0122				DUP_DONE:
+ 0122  5E			    POP SI
+ 0123  5A			    POP DX
+ 0124  59			    POP CX
+ 0125  5B			    POP BX
+ 0126  58			    POP AX
+ 0127  C3			    RET
+ 0128				IS_TOKEN_ACTIVE ENDP
+				
+				; ============================================================================
+				;  GET_NEXT_TOKEN - Generates a unique token number from 1 to 99
+				;  Output: AL = unique token (1..99), CF = 1 if none available (safety guard)
+				; ============================================================================
+ 0128				GET_NEXT_TOKEN PROC
+ 0128  53			    PUSH BX
+ 0129  51			    PUSH CX
+				
+ 012A  B9 0063			    MOV CX, MAX_TOKEN           ; At most 99 attempts to guarantee no infinite loop
+ 012D				TRY_TOKEN:
+ 012D  A0 001A R		    MOV AL, next_token          ; Get current candidate token
+				
+				    ; Advance next_token for the subsequent call (1..99 wrap)
+ 0130  8A D8			    MOV BL, AL
+ 0132  FE C3			    INC BL
+ 0134  80 FB 64			    CMP BL, MAX_TOKEN + 1       ; If > 99, wrap back to 1
+ 0137  76 02			    JBE SAVE_NEXT_TOK
+ 0139  B3 01			    MOV BL, 1
+ 013B				SAVE_NEXT_TOK:
+ 013B  88 1E 001A R		    MOV next_token, BL
+				
+				    ; Ensure candidate token is not currently waiting in either queue
+ 013F  E8 FF87			    CALL IS_TOKEN_ACTIVE
+ 0142  73 05			    JNC GOT_UNIQUE_TOK          ; CF=0 -> unique!
+				
+ 0144  E2 E7			    LOOP TRY_TOKEN
+				
+ 0146  F9			    STC                         ; Safety fallback if somehow all 99 active
+ 0147  EB 01			    JMP TOK_EXIT
+				
+ 0149				GOT_UNIQUE_TOK:
+ 0149  F8			    CLC                         ; CF=0 -> valid unique token in AL
+				
+ 014A				TOK_EXIT:
+ 014A  59			    POP CX
+ 014B  5B			    POP BX
+ 014C  C3			    RET
+ 014D				GET_NEXT_TOKEN ENDP
+				
+				; ============================================================================
+				;  ADD_PATIENT - Registers a patient into Emergency or Normal circular queue
+				;  Circular insert position: (head + count) mod 10
+				; ============================================================================
+ 014D				ADD_PATIENT PROC
+ 014D  50			    PUSH AX
+ 014E  53			    PUSH BX
+ 014F  52			    PUSH DX
+ 0150  56			    PUSH SI
+				
+ 0151  8D 16 01CB R		    LEA DX, reg_title
+ 0155  E8 FF07			    CALL PRINT_STR
+				
+ 0158				ASK_PRIORITY:
+ 0158  8D 16 01EC R		    LEA DX, prompt_prio
+ 015C  E8 FF00			    CALL PRINT_STR
+ 015F  E8 FF0E			    CALL READ_CHAR              ; AL = priority key
+ 0162  50			    PUSH AX
+ 0163  E8 FF00			    CALL PRINT_NEWLINE
+ 0166  58			    POP AX
+				
+				    ; Accept uppercase or lowercase E / N
+ 0167  3C 45			    CMP AL, 'E'
+ 0169  74 19			    JE REG_EMERGENCY
+ 016B  3C 65			    CMP AL, 'e'
+ 016D  74 15			    JE REG_EMERGENCY
+ 016F  3C 4E			    CMP AL, 'N'
+ 0171  0F 84 0098		    JE REG_NORMAL
+ 0175  3C 6E			    CMP AL, 'n'
+ 0177  0F 84 0092		    JE REG_NORMAL
+				
+				    ; Invalid priority -> show error and re-prompt
+ 017B  8D 16 021A R		    LEA DX, msg_inv_prio
+ 017F  E8 FEDD			    CALL PRINT_STR
+ 0182  EB D4			    JMP ASK_PRIORITY
+				
+ 0184				REG_EMERGENCY:
+				    ; Check if Emergency Queue is full (count >= 10)
+ 0184  A0 0016 R		    MOV AL, emerg_count
+ 0187  3C 0A			    CMP AL, MAX_SIZE
+ 0189  72 0A			    JB INSERT_EMERG
+				
+ 018B  8D 16 02F5 R		    LEA DX, msg_emerg_full
+ 018F  E8 FECD			    CALL PRINT_STR
+ 0192  E9 0104			    JMP ADD_DONE
+				
+ 0195				INSERT_EMERG:
+ 0195  E8 FF90			    CALL GET_NEXT_TOKEN         ; AL = unique token (1..99)
+ 0198  0F 82 00F6		    JC NO_TOK_AVAIL
+ 019C  A2 001B R		    MOV issued_token, AL
+				
+				    ; Calculate circular insert position: rear = (emerg_head + emerg_count) mod 10
+ 019F  A0 0014 R		    MOV AL, emerg_head
+ 01A2  02 06 0016 R		    ADD AL, emerg_count
+ 01A6  E8 FF15			    CALL MOD_10
+ 01A9  A2 0015 R		    MOV emerg_rear, AL          ; Store REAR index
+				
+ 01AC  B4 00			    MOV AH, 0
+ 01AE  8B F0			    MOV SI, AX                  ; SI = index in 0..9
+ 01B0  A0 001B R		    MOV AL, issued_token
+ 01B3  88 84 0000 R		    MOV emerg_queue[SI], AL     ; Insert token at tail
+				
+ 01B7  FE 06 0016 R		    INC emerg_count             ; Increase Emergency queue count
+				
+				    ; Display confirmation summary
+ 01BB  8D 16 024D R		    LEA DX, msg_reg_ok
+ 01BF  E8 FE9D			    CALL PRINT_STR
+ 01C2  8D 16 026F R		    LEA DX, msg_tok_label
+ 01C6  E8 FE96			    CALL PRINT_STR
+ 01C9  A0 001B R		    MOV AL, issued_token
+ 01CC  E8 FEB6			    CALL PRINT_NUM
+ 01CF  E8 FE94			    CALL PRINT_NEWLINE
+ 01D2  8D 16 0281 R		    LEA DX, msg_prio_emerg
+ 01D6  E8 FE86			    CALL PRINT_STR
+ 01D9  8D 16 02B8 R		    LEA DX, msg_qcount_lbl
+ 01DD  E8 FE7F			    CALL PRINT_STR
+ 01E0  A0 0016 R		    MOV AL, emerg_count
+ 01E3  E8 FE9F			    CALL PRINT_NUM
+ 01E6  8D 16 02CA R		    LEA DX, msg_of_ten
+ 01EA  E8 FE72			    CALL PRINT_STR
+ 01ED  8D 16 02D2 R		    LEA DX, msg_front_lbl
+ 01F1  E8 FE6B			    CALL PRINT_STR
+ 01F4  A0 0014 R		    MOV AL, emerg_head
+ 01F7  E8 FE8B			    CALL PRINT_NUM
+ 01FA  8D 16 02E4 R		    LEA DX, msg_rear_lbl
+ 01FE  E8 FE5E			    CALL PRINT_STR
+ 0201  A0 0015 R		    MOV AL, emerg_rear
+ 0204  E8 FE7E			    CALL PRINT_NUM
+ 0207  E8 FE5C			    CALL PRINT_NEWLINE
+ 020A  E9 008C			    JMP ADD_DONE
+				
+ 020D				REG_NORMAL:
+				    ; Check if Normal Queue is full (count >= 10)
+ 020D  A0 0019 R		    MOV AL, normal_count
+ 0210  3C 0A			    CMP AL, MAX_SIZE
+ 0212  72 09			    JB INSERT_NORMAL
+				
+ 0214  8D 16 0331 R		    LEA DX, msg_norm_full
+ 0218  E8 FE44			    CALL PRINT_STR
+ 021B  EB 7C			    JMP ADD_DONE
+				
+ 021D				INSERT_NORMAL:
+ 021D  E8 FF08			    CALL GET_NEXT_TOKEN         ; AL = unique token (1..99)
+ 0220  72 70			    JC NO_TOK_AVAIL
+ 0222  A2 001B R		    MOV issued_token, AL
+				
+				    ; Calculate circular insert position: rear = (normal_head + normal_count) mod 10
+ 0225  A0 0017 R		    MOV AL, normal_head
+ 0228  02 06 0019 R		    ADD AL, normal_count
+ 022C  E8 FE8F			    CALL MOD_10
+ 022F  A2 0018 R		    MOV normal_rear, AL         ; Store REAR index
+				
+ 0232  B4 00			    MOV AH, 0
+ 0234  8B F0			    MOV SI, AX                  ; SI = index in 0..9
+ 0236  A0 001B R		    MOV AL, issued_token
+ 0239  88 84 000A R		    MOV normal_queue[SI], AL    ; Insert token at tail
+				
+ 023D  FE 06 0019 R		    INC normal_count            ; Increase Normal queue count
+				
+				    ; Display confirmation summary
+ 0241  8D 16 024D R		    LEA DX, msg_reg_ok
+ 0245  E8 FE17			    CALL PRINT_STR
+ 0248  8D 16 026F R		    LEA DX, msg_tok_label
+ 024C  E8 FE10			    CALL PRINT_STR
+ 024F  A0 001B R		    MOV AL, issued_token
+ 0252  E8 FE30			    CALL PRINT_NUM
+ 0255  E8 FE0E			    CALL PRINT_NEWLINE
+ 0258  8D 16 029E R		    LEA DX, msg_prio_norm
+ 025C  E8 FE00			    CALL PRINT_STR
+ 025F  8D 16 02B8 R		    LEA DX, msg_qcount_lbl
+ 0263  E8 FDF9			    CALL PRINT_STR
+ 0266  A0 0019 R		    MOV AL, normal_count
+ 0269  E8 FE19			    CALL PRINT_NUM
+ 026C  8D 16 02CA R		    LEA DX, msg_of_ten
+ 0270  E8 FDEC			    CALL PRINT_STR
+ 0273  8D 16 02D2 R		    LEA DX, msg_front_lbl
+ 0277  E8 FDE5			    CALL PRINT_STR
+ 027A  A0 0017 R		    MOV AL, normal_head
+ 027D  E8 FE05			    CALL PRINT_NUM
+ 0280  8D 16 02E4 R		    LEA DX, msg_rear_lbl
+ 0284  E8 FDD8			    CALL PRINT_STR
+ 0287  A0 0018 R		    MOV AL, normal_rear
+ 028A  E8 FDF8			    CALL PRINT_NUM
+ 028D  E8 FDD6			    CALL PRINT_NEWLINE
+ 0290  EB 07			    JMP ADD_DONE
+				
+ 0292				NO_TOK_AVAIL:
+ 0292  8D 16 036A R		    LEA DX, msg_all_full
+ 0296  E8 FDC6			    CALL PRINT_STR
+				
+ 0299				ADD_DONE:
+ 0299  5E			    POP SI
+ 029A  5A			    POP DX
+ 029B  5B			    POP BX
+ 029C  58			    POP AX
+ 029D  C3			    RET
+ 029E				ADD_PATIENT ENDP
+				
+				; ============================================================================
+				;  CALL_NEXT - Serves Emergency queue first; if empty, serves Normal queue;
+				;              if both empty, displays "No patients waiting."
+				; ============================================================================
+ 029E				CALL_NEXT PROC
+ 029E  50			    PUSH AX
+ 029F  53			    PUSH BX
+ 02A0  52			    PUSH DX
+ 02A1  56			    PUSH SI
+				
+ 02A2  8D 16 03A6 R		    LEA DX, call_title
+ 02A6  E8 FDB6			    CALL PRINT_STR
+				
+				    ; Priority Check: Emergency Queue first!
+ 02A9  80 3E 0016 R 00		    CMP emerg_count, 0
+ 02AE  77 11			    JA SERVE_EMERGENCY
+				
+				    ; Next: Normal Queue
+ 02B0  80 3E 0019 R 00		    CMP normal_count, 0
+ 02B5  77 56			    JA SERVE_NORMAL
+				
+				    ; Both queues empty
+ 02B7  8D 16 040B R		    LEA DX, msg_no_patients
+ 02BB  E8 FDA1			    CALL PRINT_STR
+ 02BE  E9 0096			    JMP CALL_DONE
+				
+ 02C1				SERVE_EMERGENCY:
+ 02C1  A0 0014 R		    MOV AL, emerg_head
+ 02C4  B4 00			    MOV AH, 0
+ 02C6  8B F0			    MOV SI, AX
+ 02C8  8A 9C 0000 R		    MOV BL, emerg_queue[SI]     ; BL = front Emergency token
+ 02CC  C6 84 0000 R 00		    MOV emerg_queue[SI], 0      ; Clear vacated slot
+				
+				    ; Advance head circularly: head = (head + 1) mod 10
+ 02D1  A0 0014 R		    MOV AL, emerg_head
+ 02D4  FE C0			    INC AL
+ 02D6  E8 FDE5			    CALL MOD_10
+ 02D9  A2 0014 R		    MOV emerg_head, AL
+				
+ 02DC  FE 0E 0016 R		    DEC emerg_count             ; Decrease Emergency count
+ 02E0  FE 06 001C R		    INC total_served            ; Increment total patients served
+				
+				    ; Display Now Serving banner
+ 02E4  8D 16 03C4 R		    LEA DX, msg_now_serving
+ 02E8  E8 FD74			    CALL PRINT_STR
+ 02EB  8A C3			    MOV AL, BL
+ 02ED  E8 FD95			    CALL PRINT_NUM
+ 02F0  8D 16 03DA R		    LEA DX, msg_tag_emerg
+ 02F4  E8 FD68			    CALL PRINT_STR
+ 02F7  8D 16 0429 R		    LEA DX, msg_rem_lbl
+ 02FB  E8 FD61			    CALL PRINT_STR
+ 02FE  A0 0016 R		    MOV AL, emerg_count
+ 0301  E8 FD81			    CALL PRINT_NUM
+ 0304  8D 16 02CA R		    LEA DX, msg_of_ten
+ 0308  E8 FD54			    CALL PRINT_STR
+ 030B  EB 4A			    JMP CALL_DONE
+				
+ 030D				SERVE_NORMAL:
+ 030D  A0 0017 R		    MOV AL, normal_head
+ 0310  B4 00			    MOV AH, 0
+ 0312  8B F0			    MOV SI, AX
+ 0314  8A 9C 000A R		    MOV BL, normal_queue[SI]    ; BL = front Normal token
+ 0318  C6 84 000A R 00		    MOV normal_queue[SI], 0     ; Clear vacated slot
+				
+				    ; Advance head circularly: head = (head + 1) mod 10
+ 031D  A0 0017 R		    MOV AL, normal_head
+ 0320  FE C0			    INC AL
+ 0322  E8 FD99			    CALL MOD_10
+ 0325  A2 0017 R		    MOV normal_head, AL
+				
+ 0328  FE 0E 0019 R		    DEC normal_count            ; Decrease Normal count
+ 032C  FE 06 001C R		    INC total_served            ; Increment total patients served
+				
+				    ; Display Now Serving banner
+ 0330  8D 16 03C4 R		    LEA DX, msg_now_serving
+ 0334  E8 FD28			    CALL PRINT_STR
+ 0337  8A C3			    MOV AL, BL
+ 0339  E8 FD49			    CALL PRINT_NUM
+ 033C  8D 16 03F4 R		    LEA DX, msg_tag_norm
+ 0340  E8 FD1C			    CALL PRINT_STR
+ 0343  8D 16 0429 R		    LEA DX, msg_rem_lbl
+ 0347  E8 FD15			    CALL PRINT_STR
+ 034A  A0 0019 R		    MOV AL, normal_count
+ 034D  E8 FD35			    CALL PRINT_NUM
+ 0350  8D 16 02CA R		    LEA DX, msg_of_ten
+ 0354  E8 FD08			    CALL PRINT_STR
+				
+ 0357				CALL_DONE:
+ 0357  5E			    POP SI
+ 0358  5A			    POP DX
+ 0359  5B			    POP BX
+ 035A  58			    POP AX
+ 035B  C3			    RET
+ 035C				CALL_NEXT ENDP
+				
+				; ============================================================================
+				;  SHOW_QUEUES - Displays both queues in FIFO order with counts & F/R indices
+				; ============================================================================
+ 035C				SHOW_QUEUES PROC
+ 035C  50			    PUSH AX
+ 035D  51			    PUSH CX
+ 035E  52			    PUSH DX
+ 035F  56			    PUSH SI
+				
+ 0360  8D 16 0440 R		    LEA DX, view_title
+ 0364  E8 FCF8			    CALL PRINT_STR
+				
+				    ; --- Emergency Queue ---
+ 0367  8D 16 0468 R		    LEA DX, lbl_emerg_q
+ 036B  E8 FCF1			    CALL PRINT_STR
+ 036E  A0 0016 R		    MOV AL, emerg_count
+ 0371  E8 FD11			    CALL PRINT_NUM
+ 0374  8D 16 049A R		    LEA DX, lbl_q_mid
+ 0378  E8 FCE4			    CALL PRINT_STR
+ 037B  A0 0014 R		    MOV AL, emerg_head
+ 037E  E8 FD04			    CALL PRINT_NUM
+ 0381  8D 16 04A3 R		    LEA DX, lbl_q_rear
+ 0385  E8 FCD7			    CALL PRINT_STR
+ 0388  A0 0015 R		    MOV AL, emerg_rear
+ 038B  E8 FCF7			    CALL PRINT_NUM
+ 038E  8D 16 04A7 R		    LEA DX, lbl_q_end
+ 0392  E8 FCCA			    CALL PRINT_STR
+				
+ 0395  8A 0E 0016 R		    MOV CL, emerg_count
+ 0399  B5 00			    MOV CH, 0
+ 039B  83 F9 00			    CMP CX, 0
+ 039E  74 29			    JE EMERG_IS_EMPTY
+				
+ 03A0  A0 0014 R		    MOV AL, emerg_head
+ 03A3  A2 001E R		    MOV temp_index, AL
+ 03A6				PRINT_EMERG_LOOP:
+ 03A6  A0 001E R		    MOV AL, temp_index
+ 03A9  E8 FD12			    CALL MOD_10
+ 03AC  B4 00			    MOV AH, 0
+ 03AE  8B F0			    MOV SI, AX
+ 03B0  8A 84 0000 R		    MOV AL, emerg_queue[SI]
+ 03B4  E8 FCCE			    CALL PRINT_NUM
+ 03B7  8D 16 04B3 R		    LEA DX, msg_space
+ 03BB  E8 FCA1			    CALL PRINT_STR
+ 03BE  FE 06 001E R		    INC temp_index
+ 03C2  E2 E2			    LOOP PRINT_EMERG_LOOP
+ 03C4  E8 FC9F			    CALL PRINT_NEWLINE
+ 03C7  EB 0A			    JMP SHOW_NORMAL_Q
+				
+ 03C9				EMERG_IS_EMPTY:
+ 03C9  8D 16 04AB R		    LEA DX, msg_empty
+ 03CD  E8 FC8F			    CALL PRINT_STR
+ 03D0  E8 FC93			    CALL PRINT_NEWLINE
+				
+				    ; --- Normal Queue ---
+ 03D3				SHOW_NORMAL_Q:
+ 03D3  8D 16 0481 R		    LEA DX, lbl_norm_q
+ 03D7  E8 FC85			    CALL PRINT_STR
+ 03DA  A0 0019 R		    MOV AL, normal_count
+ 03DD  E8 FCA5			    CALL PRINT_NUM
+ 03E0  8D 16 049A R		    LEA DX, lbl_q_mid
+ 03E4  E8 FC78			    CALL PRINT_STR
+ 03E7  A0 0017 R		    MOV AL, normal_head
+ 03EA  E8 FC98			    CALL PRINT_NUM
+ 03ED  8D 16 04A3 R		    LEA DX, lbl_q_rear
+ 03F1  E8 FC6B			    CALL PRINT_STR
+ 03F4  A0 0018 R		    MOV AL, normal_rear
+ 03F7  E8 FC8B			    CALL PRINT_NUM
+ 03FA  8D 16 04A7 R		    LEA DX, lbl_q_end
+ 03FE  E8 FC5E			    CALL PRINT_STR
+				
+ 0401  8A 0E 0019 R		    MOV CL, normal_count
+ 0405  B5 00			    MOV CH, 0
+ 0407  83 F9 00			    CMP CX, 0
+ 040A  74 29			    JE NORM_IS_EMPTY
+				
+ 040C  A0 0017 R		    MOV AL, normal_head
+ 040F  A2 001E R		    MOV temp_index, AL
+ 0412				PRINT_NORM_LOOP:
+ 0412  A0 001E R		    MOV AL, temp_index
+ 0415  E8 FCA6			    CALL MOD_10
+ 0418  B4 00			    MOV AH, 0
+ 041A  8B F0			    MOV SI, AX
+ 041C  8A 84 000A R		    MOV AL, normal_queue[SI]
+ 0420  E8 FC62			    CALL PRINT_NUM
+ 0423  8D 16 04B3 R		    LEA DX, msg_space
+ 0427  E8 FC35			    CALL PRINT_STR
+ 042A  FE 06 001E R		    INC temp_index
+ 042E  E2 E2			    LOOP PRINT_NORM_LOOP
+ 0430  E8 FC33			    CALL PRINT_NEWLINE
+ 0433  EB 0A			    JMP SHOW_SUMMARY
+				
+ 0435				NORM_IS_EMPTY:
+ 0435  8D 16 04AB R		    LEA DX, msg_empty
+ 0439  E8 FC23			    CALL PRINT_STR
+ 043C  E8 FC27			    CALL PRINT_NEWLINE
+				
+ 043F				SHOW_SUMMARY:
+ 043F  8D 16 04B5 R		    LEA DX, lbl_served
+ 0443  E8 FC19			    CALL PRINT_STR
+ 0446  A0 001C R		    MOV AL, total_served
+ 0449  E8 FC39			    CALL PRINT_NUM
+ 044C  E8 FC17			    CALL PRINT_NEWLINE
+				
+ 044F  5E			    POP SI
+ 0450  5A			    POP DX
+ 0451  59			    POP CX
+ 0452  58			    POP AX
+ 0453  C3			    RET
+ 0454				SHOW_QUEUES ENDP
+				
+				END MAIN
+Microsoft (R) Macro Assembler Version 14.51.36257.0	    12/20/26 11:03:20
+c:\Users\arham\Desktop\COAL Project\Hospital_Queue_Management_System\01_Source_Code\Hospital_Queue_Management.asm  Symbols 2 - 1
+
+
+
+
+Segments and Groups:
+
+                N a m e                 Size     Length   Align   Combine Class
+
+DGROUP . . . . . . . . . . . . .	GROUP
+_DATA  . . . . . . . . . . . . .	16 Bit	 0604	  Word	  Public  'DATA'	
+STACK  . . . . . . . . . . . . .	16 Bit	 0100	  Para	  Stack	  'STACK'	 
+_TEXT  . . . . . . . . . . . . .	16 Bit	 0454	  Word	  Public  'CODE'	
+
+
+Procedures, parameters, and locals:
+
+                N a m e                 Type     Value    Attr
+
+ADD_PATIENT  . . . . . . . . . .	P Near	 014D	  _TEXT	Length= 0151 Public
+  ASK_PRIORITY . . . . . . . . .	L Near	 0158	  _TEXT	
+  REG_EMERGENCY  . . . . . . . .	L Near	 0184	  _TEXT	
+  INSERT_EMERG . . . . . . . . .	L Near	 0195	  _TEXT	
+  REG_NORMAL . . . . . . . . . .	L Near	 020D	  _TEXT	
+  INSERT_NORMAL  . . . . . . . .	L Near	 021D	  _TEXT	
+  NO_TOK_AVAIL . . . . . . . . .	L Near	 0292	  _TEXT	
+  ADD_DONE . . . . . . . . . . .	L Near	 0299	  _TEXT	
+CALL_NEXT  . . . . . . . . . . .	P Near	 029E	  _TEXT	Length= 00BE Public
+  SERVE_EMERGENCY  . . . . . . .	L Near	 02C1	  _TEXT	
+  SERVE_NORMAL . . . . . . . . .	L Near	 030D	  _TEXT	
+  CALL_DONE  . . . . . . . . . .	L Near	 0357	  _TEXT	
+CLEAR_SCREEN . . . . . . . . . .	P Near	 0057	  _TEXT	Length= 0008 Public
+GET_NEXT_TOKEN . . . . . . . . .	P Near	 0128	  _TEXT	Length= 0025 Public
+  TRY_TOKEN  . . . . . . . . . .	L Near	 012D	  _TEXT	
+  SAVE_NEXT_TOK  . . . . . . . .	L Near	 013B	  _TEXT	
+  GOT_UNIQUE_TOK . . . . . . . .	L Near	 0149	  _TEXT	
+  TOK_EXIT . . . . . . . . . . .	L Near	 014A	  _TEXT	
+IS_TOKEN_ACTIVE  . . . . . . . .	P Near	 00C9	  _TEXT	Length= 005F Public
+  EMERG_DUP_LOOP . . . . . . . .	L Near	 00E1	  _TEXT	
+  CHECK_NORM_DUP . . . . . . . .	L Near	 00F7	  _TEXT	
+  NORM_DUP_LOOP  . . . . . . . .	L Near	 0108	  _TEXT	
+  TOKEN_UNIQUE . . . . . . . . .	L Near	 011E	  _TEXT	
+  TOKEN_FOUND_DUP  . . . . . . .	L Near	 0121	  _TEXT	
+  DUP_DONE . . . . . . . . . . .	L Near	 0122	  _TEXT	
+MAIN . . . . . . . . . . . . . .	P Near	 0000	  _TEXT	Length= 0057 Public
+  MAIN_LOOP  . . . . . . . . . .	L Near	 0005	  _TEXT	
+  DO_REGISTER  . . . . . . . . .	L Near	 0032	  _TEXT	
+  DO_CALL_NEXT . . . . . . . . .	L Near	 003A	  _TEXT	
+  DO_VIEW_QUEUES . . . . . . . .	L Near	 0042	  _TEXT	
+  DO_EXIT  . . . . . . . . . . .	L Near	 004A	  _TEXT	
+MOD_10 . . . . . . . . . . . . .	P Near	 00BE	  _TEXT	Length= 000B Public
+PRINT_HEADER . . . . . . . . . .	P Near	 00AA	  _TEXT	Length= 000A Public
+PRINT_MENU . . . . . . . . . . .	P Near	 00B4	  _TEXT	Length= 000A Public
+PRINT_NEWLINE  . . . . . . . . .	P Near	 0066	  _TEXT	Length= 000A Public
+PRINT_NUM  . . . . . . . . . . .	P Near	 0085	  _TEXT	Length= 0025 Public
+  PRINT_ONES . . . . . . . . . .	L Near	 009C	  _TEXT	
+PRINT_STR  . . . . . . . . . . .	P Near	 005F	  _TEXT	Length= 0007 Public
+READ_CHAR  . . . . . . . . . . .	P Near	 0070	  _TEXT	Length= 0005 Public
+SHOW_QUEUES  . . . . . . . . . .	P Near	 035C	  _TEXT	Length= 00F8 Public
+  PRINT_EMERG_LOOP . . . . . . .	L Near	 03A6	  _TEXT	
+  EMERG_IS_EMPTY . . . . . . . .	L Near	 03C9	  _TEXT	
+  SHOW_NORMAL_Q  . . . . . . . .	L Near	 03D3	  _TEXT	
+  PRINT_NORM_LOOP  . . . . . . .	L Near	 0412	  _TEXT	
+  NORM_IS_EMPTY  . . . . . . . .	L Near	 0435	  _TEXT	
+  SHOW_SUMMARY . . . . . . . . .	L Near	 043F	  _TEXT	
+WAIT_KEY . . . . . . . . . . . .	P Near	 0075	  _TEXT	Length= 0010 Public
+
+
+Symbols:
+
+                N a m e                 Type     Value    Attr
+
+@CodeSize  . . . . . . . . . . .	Number	 0000h	 
+@DataSize  . . . . . . . . . . .	Number	 0000h	 
+@Interface . . . . . . . . . . .	Number	 0000h	 
+@Model . . . . . . . . . . . . .	Number	 0002h	 
+@code  . . . . . . . . . . . . .	Text   	 _TEXT
+@data  . . . . . . . . . . . . .	Text   	 DGROUP
+@fardata?  . . . . . . . . . . .	Text   	 FAR_BSS
+@fardata . . . . . . . . . . . .	Text   	 FAR_DATA
+@stack . . . . . . . . . . . . .	Text   	 DGROUP
+MAX_SIZE . . . . . . . . . . . .	Number	 000Ah	 
+MAX_TOKEN  . . . . . . . . . . .	Number	 0063h	 
+banner_top . . . . . . . . . . .	Byte	 0022	  _DATA	
+call_title . . . . . . . . . . .	Byte	 03A6	  _DATA	
+emerg_count  . . . . . . . . . .	Byte	 0016	  _DATA	
+emerg_head . . . . . . . . . . .	Byte	 0014	  _DATA	
+emerg_queue  . . . . . . . . . .	Byte	 0000	  _DATA	
+emerg_rear . . . . . . . . . . .	Byte	 0015	  _DATA	
+issued_token . . . . . . . . . .	Byte	 001B	  _DATA	
+lbl_emerg_q  . . . . . . . . . .	Byte	 0468	  _DATA	
+lbl_norm_q . . . . . . . . . . .	Byte	 0481	  _DATA	
+lbl_q_end  . . . . . . . . . . .	Byte	 04A7	  _DATA	
+lbl_q_mid  . . . . . . . . . . .	Byte	 049A	  _DATA	
+lbl_q_rear . . . . . . . . . . .	Byte	 04A3	  _DATA	
+lbl_served . . . . . . . . . . .	Byte	 04B5	  _DATA	
+menu_text  . . . . . . . . . . .	Byte	 00F3	  _DATA	
+msg_all_full . . . . . . . . . .	Byte	 036A	  _DATA	
+msg_emerg_full . . . . . . . . .	Byte	 02F5	  _DATA	
+msg_empty  . . . . . . . . . . .	Byte	 04AB	  _DATA	
+msg_exit . . . . . . . . . . . .	Byte	 0531	  _DATA	
+msg_front_lbl  . . . . . . . . .	Byte	 02D2	  _DATA	
+msg_inv_choice . . . . . . . . .	Byte	 04CF	  _DATA	
+msg_inv_prio . . . . . . . . . .	Byte	 021A	  _DATA	
+msg_no_patients  . . . . . . . .	Byte	 040B	  _DATA	
+msg_norm_full  . . . . . . . . .	Byte	 0331	  _DATA	
+msg_now_serving  . . . . . . . .	Byte	 03C4	  _DATA	
+msg_of_ten . . . . . . . . . . .	Byte	 02CA	  _DATA	
+msg_press_key  . . . . . . . . .	Byte	 0507	  _DATA	
+msg_prio_emerg . . . . . . . . .	Byte	 0281	  _DATA	
+msg_prio_norm  . . . . . . . . .	Byte	 029E	  _DATA	
+msg_qcount_lbl . . . . . . . . .	Byte	 02B8	  _DATA	
+msg_rear_lbl . . . . . . . . . .	Byte	 02E4	  _DATA	
+msg_reg_ok . . . . . . . . . . .	Byte	 024D	  _DATA	
+msg_rem_lbl  . . . . . . . . . .	Byte	 0429	  _DATA	
+msg_space  . . . . . . . . . . .	Byte	 04B3	  _DATA	
+msg_tag_emerg  . . . . . . . . .	Byte	 03DA	  _DATA	
+msg_tag_norm . . . . . . . . . .	Byte	 03F4	  _DATA	
+msg_tok_label  . . . . . . . . .	Byte	 026F	  _DATA	
+newline  . . . . . . . . . . . .	Byte	 001F	  _DATA	
+next_token . . . . . . . . . . .	Byte	 001A	  _DATA	
+normal_count . . . . . . . . . .	Byte	 0019	  _DATA	
+normal_head  . . . . . . . . . .	Byte	 0017	  _DATA	
+normal_queue . . . . . . . . . .	Byte	 000A	  _DATA	
+normal_rear  . . . . . . . . . .	Byte	 0018	  _DATA	
+prompt_prio  . . . . . . . . . .	Byte	 01EC	  _DATA	
+reg_title  . . . . . . . . . . .	Byte	 01CB	  _DATA	
+temp_count . . . . . . . . . . .	Byte	 001D	  _DATA	
+temp_index . . . . . . . . . . .	Byte	 001E	  _DATA	
+total_served . . . . . . . . . .	Byte	 001C	  _DATA	
+view_title . . . . . . . . . . .	Byte	 0440	  _DATA	
+
+	   0 Warnings
+	   0 Errors

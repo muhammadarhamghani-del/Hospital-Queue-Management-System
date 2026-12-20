@@ -1,0 +1,11 @@
+# Office temporary lock files
+~$*.docx
+~$*.pptx
+~$*.xlsx
+*.tmp
+
+# Build intermediate files (keep final .asm, .exe, .lst, reports, PDFs, PPTX, screenshots)
+*.obj
+*.pdb
+*.ilk
+*.idb

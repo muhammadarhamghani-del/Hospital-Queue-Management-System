@@ -1,0 +1,2185 @@
+=== SESSION A (exit=0) ===
+==================================================
+      AIR UNIVERSITY - HOSPITAL QUEUE SYSTEM
+        CS-226L COAL Lab | Irvine32 Build
+==================================================
+
+-------------------- MAIN MENU -------------------
+  1. Register Patient
+  2. Call Next Patient
+  3. View Waiting Queues
+  4. Exit
+--------------------------------------------------
+Enter your choice (1-4):
+==================================================
+      AIR UNIVERSITY - HOSPITAL QUEUE SYSTEM
+        CS-226L COAL Lab | Irvine32 Build
+==================================================
+
+-------------------- MAIN MENU -------------------
+  1. Register Patient
+  2. Call Next Patient
+  3. View Waiting Queues
+  4. Exit
+--------------------------------------------------
+Enter your choice (1-4): 9
+
+[ERROR] Invalid choice! Please enter 1, 2, 3, or 4.
+
+-------------------- MAIN MENU -------------------
+  1. Register Patient
+  2. Call Next Patient
+  3. View Waiting Queues
+  4. Exit
+--------------------------------------------------
+Enter your choice (1-4):
+==================================================
+
+-------------------- MAIN MENU -------------------
+  1. Register Patient
+  2. Call Next Patient
+  3. View Waiting Queues
+  4. Exit
+--------------------------------------------------
+Enter your choice (1-4): 9
+
+[ERROR] Invalid choice! Please enter 1, 2, 3, or 4.
+
+-------------------- MAIN MENU -------------------
+  1. Register Patient
+  2. Call Next Patient
+  3. View Waiting Queues
+  4. Exit
+--------------------------------------------------
+Enter your choice (1-4): 2
+
+--- CALL NEXT PATIENT ---
+[INFO] No patients waiting.
+
+-------------------- MAIN MENU -------------------
+  1. Register Patient
+  2. Call Next Patient
+  3. View Waiting Queues
+  4. Exit
+--------------------------------------------------
+Enter your choice (1-4):
+  1. Register Patient
+  2. Call Next Patient
+  3. View Waiting Queues
+  4. Exit
+--------------------------------------------------
+Enter your choice (1-4): 9
+
+[ERROR] Invalid choice! Please enter 1, 2, 3, or 4.
+
+-------------------- MAIN MENU -------------------
+  1. Register Patient
+  2. Call Next Patient
+  3. View Waiting Queues
+  4. Exit
+--------------------------------------------------
+Enter your choice (1-4): 2
+
+--- CALL NEXT PATIENT ---
+[INFO] No patients waiting.
+
+-------------------- MAIN MENU -------------------
+  1. Register Patient
+  2. Call Next Patient
+  3. View Waiting Queues
+  4. Exit
+--------------------------------------------------
+Enter your choice (1-4): 1
+
+--- PATIENT REGISTRATION ---
+Select Priority [E = Emergency, N = Normal]:
+  4. Exit
+--------------------------------------------------
+Enter your choice (1-4): 9
+
+[ERROR] Invalid choice! Please enter 1, 2, 3, or 4.
+
+-------------------- MAIN MENU -------------------
+  1. Register Patient
+  2. Call Next Patient
+  3. View Waiting Queues
+  4. Exit
+--------------------------------------------------
+Enter your choice (1-4): 2
+
+--- CALL NEXT PATIENT ---
+[INFO] No patients waiting.
+
+-------------------- MAIN MENU -------------------
+  1. Register Patient
+  2. Call Next Patient
+  3. View Waiting Queues
+  4. Exit
+--------------------------------------------------
+Enter your choice (1-4): 1
+
+--- PATIENT REGISTRATION ---
+Select Priority [E = Emergency, N = Normal]: X
+
+[ERROR] Invalid priority! Please enter E or N.
+Select Priority [E = Emergency, N = Normal]:
+--- CALL NEXT PATIENT ---
+[INFO] No patients waiting.
+
+-------------------- MAIN MENU -------------------
+  1. Register Patient
+  2. Call Next Patient
+  3. View Waiting Queues
+  4. Exit
+--------------------------------------------------
+Enter your choice (1-4): 1
+
+--- PATIENT REGISTRATION ---
+Select Priority [E = Emergency, N = Normal]: X
+
+[ERROR] Invalid priority! Please enter E or N.
+Select Priority [E = Emergency, N = Normal]: N
+
+[SUCCESS] Patient registered!
+  Token Number : 1
+  Priority     : NORMAL
+  Queue Count  : 1 / 10
+  FRONT Index  : 0   REAR Index : 0
+
+-------------------- MAIN MENU -------------------
+  1. Register Patient
+  2. Call Next Patient
+  3. View Waiting Queues
+  4. Exit
+--------------------------------------------------
+Enter your choice (1-4):
+-------------------- MAIN MENU -------------------
+  1. Register Patient
+  2. Call Next Patient
+  3. View Waiting Queues
+  4. Exit
+--------------------------------------------------
+Enter your choice (1-4): 1
+
+--- PATIENT REGISTRATION ---
+Select Priority [E = Emergency, N = Normal]: X
+
+[ERROR] Invalid priority! Please enter E or N.
+Select Priority [E = Emergency, N = Normal]: N
+
+[SUCCESS] Patient registered!
+  Token Number : 1
+  Priority     : NORMAL
+  Queue Count  : 1 / 10
+  FRONT Index  : 0   REAR Index : 0
+
+-------------------- MAIN MENU -------------------
+  1. Register Patient
+  2. Call Next Patient
+  3. View Waiting Queues
+  4. Exit
+--------------------------------------------------
+Enter your choice (1-4): 1
+
+--- PATIENT REGISTRATION ---
+Select Priority [E = Emergency, N = Normal]:
+[SUCCESS] Patient registered!
+  Token Number : 1
+  Priority     : NORMAL
+  Queue Count  : 1 / 10
+  FRONT Index  : 0   REAR Index : 0
+
+-------------------- MAIN MENU -------------------
+  1. Register Patient
+  2. Call Next Patient
+  3. View Waiting Queues
+  4. Exit
+--------------------------------------------------
+Enter your choice (1-4): 1
+
+--- PATIENT REGISTRATION ---
+Select Priority [E = Emergency, N = Normal]: N
+
+[SUCCESS] Patient registered!
+  Token Number : 2
+  Priority     : NORMAL
+  Queue Count  : 2 / 10
+  FRONT Index  : 0   REAR Index : 1
+
+-------------------- MAIN MENU -------------------
+  1. Register Patient
+  2. Call Next Patient
+  3. View Waiting Queues
+  4. Exit
+--------------------------------------------------
+Enter your choice (1-4):
+  Queue Count  : 1 / 10
+  FRONT Index  : 0   REAR Index : 0
+
+-------------------- MAIN MENU -------------------
+  1. Register Patient
+  2. Call Next Patient
+  3. View Waiting Queues
+  4. Exit
+--------------------------------------------------
+Enter your choice (1-4): 1
+
+--- PATIENT REGISTRATION ---
+Select Priority [E = Emergency, N = Normal]: N
+
+[SUCCESS] Patient registered!
+  Token Number : 2
+  Priority     : NORMAL
+  Queue Count  : 2 / 10
+  FRONT Index  : 0   REAR Index : 1
+
+-------------------- MAIN MENU -------------------
+  1. Register Patient
+  2. Call Next Patient
+  3. View Waiting Queues
+  4. Exit
+--------------------------------------------------
+Enter your choice (1-4): 1
+
+--- PATIENT REGISTRATION ---
+Select Priority [E = Emergency, N = Normal]:
+[SUCCESS] Patient registered!
+  Token Number : 2
+  Priority     : NORMAL
+  Queue Count  : 2 / 10
+  FRONT Index  : 0   REAR Index : 1
+
+-------------------- MAIN MENU -------------------
+  1. Register Patient
+  2. Call Next Patient
+  3. View Waiting Queues
+  4. Exit
+--------------------------------------------------
+Enter your choice (1-4): 1
+
+--- PATIENT REGISTRATION ---
+Select Priority [E = Emergency, N = Normal]: E
+
+[SUCCESS] Patient registered!
+  Token Number : 3
+  Priority     : EMERGENCY
+  Queue Count  : 1 / 10
+  FRONT Index  : 0   REAR Index : 0
+
+-------------------- MAIN MENU -------------------
+  1. Register Patient
+  2. Call Next Patient
+  3. View Waiting Queues
+  4. Exit
+--------------------------------------------------
+Enter your choice (1-4):
+--- PATIENT REGISTRATION ---
+Select Priority [E = Emergency, N = Normal]: E
+
+[SUCCESS] Patient registered!
+  Token Number : 3
+  Priority     : EMERGENCY
+  Queue Count  : 1 / 10
+  FRONT Index  : 0   REAR Index : 0
+
+-------------------- MAIN MENU -------------------
+  1. Register Patient
+  2. Call Next Patient
+  3. View Waiting Queues
+  4. Exit
+--------------------------------------------------
+Enter your choice (1-4): 3
+
+--- WAITING QUEUES (FIFO ORDER) ---
+Emergency Queue (Count: 1/10 | F:0 R:0): 3
+Normal Queue    (Count: 2/10 | F:0 R:1): 1 2
+
+Total Patients Served: 0
+
+-------------------- MAIN MENU -------------------
+  1. Register Patient
+  2. Call Next Patient
+  3. View Waiting Queues
+  4. Exit
+--------------------------------------------------
+Enter your choice (1-4):
+  3. View Waiting Queues
+  4. Exit
+--------------------------------------------------
+Enter your choice (1-4): 3
+
+--- WAITING QUEUES (FIFO ORDER) ---
+Emergency Queue (Count: 1/10 | F:0 R:0): 3
+Normal Queue    (Count: 2/10 | F:0 R:1): 1 2
+
+Total Patients Served: 0
+
+-------------------- MAIN MENU -------------------
+  1. Register Patient
+  2. Call Next Patient
+  3. View Waiting Queues
+  4. Exit
+--------------------------------------------------
+Enter your choice (1-4): 2
+
+--- CALL NEXT PATIENT ---
+[NOW SERVING] Token #3  [Priority: EMERGENCY]
+  Remaining in queue: 0 / 10
+
+-------------------- MAIN MENU -------------------
+  1. Register Patient
+  2. Call Next Patient
+  3. View Waiting Queues
+  4. Exit
+--------------------------------------------------
+Enter your choice (1-4):
+  1. Register Patient
+  2. Call Next Patient
+  3. View Waiting Queues
+  4. Exit
+--------------------------------------------------
+Enter your choice (1-4): 2
+
+--- CALL NEXT PATIENT ---
+[NOW SERVING] Token #3  [Priority: EMERGENCY]
+  Remaining in queue: 0 / 10
+
+-------------------- MAIN MENU -------------------
+  1. Register Patient
+  2. Call Next Patient
+  3. View Waiting Queues
+  4. Exit
+--------------------------------------------------
+Enter your choice (1-4): 2
+
+--- CALL NEXT PATIENT ---
+[NOW SERVING] Token #1  [Priority: NORMAL]
+  Remaining in queue: 1 / 10
+
+-------------------- MAIN MENU -------------------
+  1. Register Patient
+  2. Call Next Patient
+  3. View Waiting Queues
+  4. Exit
+--------------------------------------------------
+Enter your choice (1-4):
+  1. Register Patient
+  2. Call Next Patient
+  3. View Waiting Queues
+  4. Exit
+--------------------------------------------------
+Enter your choice (1-4): 2
+
+--- CALL NEXT PATIENT ---
+[NOW SERVING] Token #1  [Priority: NORMAL]
+  Remaining in queue: 1 / 10
+
+-------------------- MAIN MENU -------------------
+  1. Register Patient
+  2. Call Next Patient
+  3. View Waiting Queues
+  4. Exit
+--------------------------------------------------
+Enter your choice (1-4): 2
+
+--- CALL NEXT PATIENT ---
+[NOW SERVING] Token #2  [Priority: NORMAL]
+  Remaining in queue: 0 / 10
+
+-------------------- MAIN MENU -------------------
+  1. Register Patient
+  2. Call Next Patient
+  3. View Waiting Queues
+  4. Exit
+--------------------------------------------------
+Enter your choice (1-4):
+
+--- CALL NEXT PATIENT ---
+[NOW SERVING] Token #1  [Priority: NORMAL]
+  Remaining in queue: 1 / 10
+
+-------------------- MAIN MENU -------------------
+  1. Register Patient
+  2. Call Next Patient
+  3. View Waiting Queues
+  4. Exit
+--------------------------------------------------
+Enter your choice (1-4): 2
+
+--- CALL NEXT PATIENT ---
+[NOW SERVING] Token #2  [Priority: NORMAL]
+  Remaining in queue: 0 / 10
+
+-------------------- MAIN MENU -------------------
+  1. Register Patient
+  2. Call Next Patient
+  3. View Waiting Queues
+  4. Exit
+--------------------------------------------------
+Enter your choice (1-4): 4
+
+==================================================
+  Thank you for using Hospital Queue System.
+  Session ended cleanly.
+==================================================
+
+=== SESSION B - EMERGENCY FIFO (exit=0) ===
+==================================================
+      AIR UNIVERSITY - HOSPITAL QUEUE SYSTEM
+        CS-226L COAL Lab | Irvine32 Build
+==================================================
+
+-------------------- MAIN MENU -------------------
+  1. Register Patient
+  2. Call Next Patient
+  3. View Waiting Queues
+  4. Exit
+--------------------------------------------------
+Enter your choice (1-4):
+==================================================
+      AIR UNIVERSITY - HOSPITAL QUEUE SYSTEM
+        CS-226L COAL Lab | Irvine32 Build
+==================================================
+
+-------------------- MAIN MENU -------------------
+  1. Register Patient
+  2. Call Next Patient
+  3. View Waiting Queues
+  4. Exit
+--------------------------------------------------
+Enter your choice (1-4): 1
+
+--- PATIENT REGISTRATION ---
+Select Priority [E = Emergency, N = Normal]:
+==================================================
+      AIR UNIVERSITY - HOSPITAL QUEUE SYSTEM
+        CS-226L COAL Lab | Irvine32 Build
+==================================================
+
+-------------------- MAIN MENU -------------------
+  1. Register Patient
+  2. Call Next Patient
+  3. View Waiting Queues
+  4. Exit
+--------------------------------------------------
+Enter your choice (1-4): 1
+
+--- PATIENT REGISTRATION ---
+Select Priority [E = Emergency, N = Normal]: E
+
+[SUCCESS] Patient registered!
+  Token Number : 1
+  Priority     : EMERGENCY
+  Queue Count  : 1 / 10
+  FRONT Index  : 0   REAR Index : 0
+
+-------------------- MAIN MENU -------------------
+  1. Register Patient
+  2. Call Next Patient
+  3. View Waiting Queues
+  4. Exit
+--------------------------------------------------
+Enter your choice (1-4):
+        CS-226L COAL Lab | Irvine32 Build
+==================================================
+
+-------------------- MAIN MENU -------------------
+  1. Register Patient
+  2. Call Next Patient
+  3. View Waiting Queues
+  4. Exit
+--------------------------------------------------
+Enter your choice (1-4): 1
+
+--- PATIENT REGISTRATION ---
+Select Priority [E = Emergency, N = Normal]: E
+
+[SUCCESS] Patient registered!
+  Token Number : 1
+  Priority     : EMERGENCY
+  Queue Count  : 1 / 10
+  FRONT Index  : 0   REAR Index : 0
+
+-------------------- MAIN MENU -------------------
+  1. Register Patient
+  2. Call Next Patient
+  3. View Waiting Queues
+  4. Exit
+--------------------------------------------------
+Enter your choice (1-4): 1
+
+--- PATIENT REGISTRATION ---
+Select Priority [E = Emergency, N = Normal]:
+[SUCCESS] Patient registered!
+  Token Number : 1
+  Priority     : EMERGENCY
+  Queue Count  : 1 / 10
+  FRONT Index  : 0   REAR Index : 0
+
+-------------------- MAIN MENU -------------------
+  1. Register Patient
+  2. Call Next Patient
+  3. View Waiting Queues
+  4. Exit
+--------------------------------------------------
+Enter your choice (1-4): 1
+
+--- PATIENT REGISTRATION ---
+Select Priority [E = Emergency, N = Normal]: E
+
+[SUCCESS] Patient registered!
+  Token Number : 2
+  Priority     : EMERGENCY
+  Queue Count  : 2 / 10
+  FRONT Index  : 0   REAR Index : 1
+
+-------------------- MAIN MENU -------------------
+  1. Register Patient
+  2. Call Next Patient
+  3. View Waiting Queues
+  4. Exit
+--------------------------------------------------
+Enter your choice (1-4):
+  Queue Count  : 1 / 10
+  FRONT Index  : 0   REAR Index : 0
+
+-------------------- MAIN MENU -------------------
+  1. Register Patient
+  2. Call Next Patient
+  3. View Waiting Queues
+  4. Exit
+--------------------------------------------------
+Enter your choice (1-4): 1
+
+--- PATIENT REGISTRATION ---
+Select Priority [E = Emergency, N = Normal]: E
+
+[SUCCESS] Patient registered!
+  Token Number : 2
+  Priority     : EMERGENCY
+  Queue Count  : 2 / 10
+  FRONT Index  : 0   REAR Index : 1
+
+-------------------- MAIN MENU -------------------
+  1. Register Patient
+  2. Call Next Patient
+  3. View Waiting Queues
+  4. Exit
+--------------------------------------------------
+Enter your choice (1-4): 1
+
+--- PATIENT REGISTRATION ---
+Select Priority [E = Emergency, N = Normal]:
+[SUCCESS] Patient registered!
+  Token Number : 2
+  Priority     : EMERGENCY
+  Queue Count  : 2 / 10
+  FRONT Index  : 0   REAR Index : 1
+
+-------------------- MAIN MENU -------------------
+  1. Register Patient
+  2. Call Next Patient
+  3. View Waiting Queues
+  4. Exit
+--------------------------------------------------
+Enter your choice (1-4): 1
+
+--- PATIENT REGISTRATION ---
+Select Priority [E = Emergency, N = Normal]: E
+
+[SUCCESS] Patient registered!
+  Token Number : 3
+  Priority     : EMERGENCY
+  Queue Count  : 3 / 10
+  FRONT Index  : 0   REAR Index : 2
+
+-------------------- MAIN MENU -------------------
+  1. Register Patient
+  2. Call Next Patient
+  3. View Waiting Queues
+  4. Exit
+--------------------------------------------------
+Enter your choice (1-4):
+--- PATIENT REGISTRATION ---
+Select Priority [E = Emergency, N = Normal]: E
+
+[SUCCESS] Patient registered!
+  Token Number : 3
+  Priority     : EMERGENCY
+  Queue Count  : 3 / 10
+  FRONT Index  : 0   REAR Index : 2
+
+-------------------- MAIN MENU -------------------
+  1. Register Patient
+  2. Call Next Patient
+  3. View Waiting Queues
+  4. Exit
+--------------------------------------------------
+Enter your choice (1-4): 3
+
+--- WAITING QUEUES (FIFO ORDER) ---
+Emergency Queue (Count: 3/10 | F:0 R:2): 1 2 3
+Normal Queue    (Count: 0/10 | F:0 R:0): [Empty]
+
+Total Patients Served: 0
+
+-------------------- MAIN MENU -------------------
+  1. Register Patient
+  2. Call Next Patient
+  3. View Waiting Queues
+  4. Exit
+--------------------------------------------------
+Enter your choice (1-4):
+  3. View Waiting Queues
+  4. Exit
+--------------------------------------------------
+Enter your choice (1-4): 3
+
+--- WAITING QUEUES (FIFO ORDER) ---
+Emergency Queue (Count: 3/10 | F:0 R:2): 1 2 3
+Normal Queue    (Count: 0/10 | F:0 R:0): [Empty]
+
+Total Patients Served: 0
+
+-------------------- MAIN MENU -------------------
+  1. Register Patient
+  2. Call Next Patient
+  3. View Waiting Queues
+  4. Exit
+--------------------------------------------------
+Enter your choice (1-4): 2
+
+--- CALL NEXT PATIENT ---
+[NOW SERVING] Token #1  [Priority: EMERGENCY]
+  Remaining in queue: 2 / 10
+
+-------------------- MAIN MENU -------------------
+  1. Register Patient
+  2. Call Next Patient
+  3. View Waiting Queues
+  4. Exit
+--------------------------------------------------
+Enter your choice (1-4):
+  1. Register Patient
+  2. Call Next Patient
+  3. View Waiting Queues
+  4. Exit
+--------------------------------------------------
+Enter your choice (1-4): 2
+
+--- CALL NEXT PATIENT ---
+[NOW SERVING] Token #1  [Priority: EMERGENCY]
+  Remaining in queue: 2 / 10
+
+-------------------- MAIN MENU -------------------
+  1. Register Patient
+  2. Call Next Patient
+  3. View Waiting Queues
+  4. Exit
+--------------------------------------------------
+Enter your choice (1-4): 2
+
+--- CALL NEXT PATIENT ---
+[NOW SERVING] Token #2  [Priority: EMERGENCY]
+  Remaining in queue: 1 / 10
+
+-------------------- MAIN MENU -------------------
+  1. Register Patient
+  2. Call Next Patient
+  3. View Waiting Queues
+  4. Exit
+--------------------------------------------------
+Enter your choice (1-4):
+  1. Register Patient
+  2. Call Next Patient
+  3. View Waiting Queues
+  4. Exit
+--------------------------------------------------
+Enter your choice (1-4): 2
+
+--- CALL NEXT PATIENT ---
+[NOW SERVING] Token #2  [Priority: EMERGENCY]
+  Remaining in queue: 1 / 10
+
+-------------------- MAIN MENU -------------------
+  1. Register Patient
+  2. Call Next Patient
+  3. View Waiting Queues
+  4. Exit
+--------------------------------------------------
+Enter your choice (1-4): 2
+
+--- CALL NEXT PATIENT ---
+[NOW SERVING] Token #3  [Priority: EMERGENCY]
+  Remaining in queue: 0 / 10
+
+-------------------- MAIN MENU -------------------
+  1. Register Patient
+  2. Call Next Patient
+  3. View Waiting Queues
+  4. Exit
+--------------------------------------------------
+Enter your choice (1-4):
+
+--- CALL NEXT PATIENT ---
+[NOW SERVING] Token #2  [Priority: EMERGENCY]
+  Remaining in queue: 1 / 10
+
+-------------------- MAIN MENU -------------------
+  1. Register Patient
+  2. Call Next Patient
+  3. View Waiting Queues
+  4. Exit
+--------------------------------------------------
+Enter your choice (1-4): 2
+
+--- CALL NEXT PATIENT ---
+[NOW SERVING] Token #3  [Priority: EMERGENCY]
+  Remaining in queue: 0 / 10
+
+-------------------- MAIN MENU -------------------
+  1. Register Patient
+  2. Call Next Patient
+  3. View Waiting Queues
+  4. Exit
+--------------------------------------------------
+Enter your choice (1-4): 4
+
+==================================================
+  Thank you for using Hospital Queue System.
+  Session ended cleanly.
+==================================================
+
+=== SESSION C - EMERGENCY FULL (exit=0) ===
+==================================================
+      AIR UNIVERSITY - HOSPITAL QUEUE SYSTEM
+        CS-226L COAL Lab | Irvine32 Build
+==================================================
+
+-------------------- MAIN MENU -------------------
+  1. Register Patient
+  2. Call Next Patient
+  3. View Waiting Queues
+  4. Exit
+--------------------------------------------------
+Enter your choice (1-4):
+==================================================
+      AIR UNIVERSITY - HOSPITAL QUEUE SYSTEM
+        CS-226L COAL Lab | Irvine32 Build
+==================================================
+
+-------------------- MAIN MENU -------------------
+  1. Register Patient
+  2. Call Next Patient
+  3. View Waiting Queues
+  4. Exit
+--------------------------------------------------
+Enter your choice (1-4): 1
+
+--- PATIENT REGISTRATION ---
+Select Priority [E = Emergency, N = Normal]:
+==================================================
+      AIR UNIVERSITY - HOSPITAL QUEUE SYSTEM
+        CS-226L COAL Lab | Irvine32 Build
+==================================================
+
+-------------------- MAIN MENU -------------------
+  1. Register Patient
+  2. Call Next Patient
+  3. View Waiting Queues
+  4. Exit
+--------------------------------------------------
+Enter your choice (1-4): 1
+
+--- PATIENT REGISTRATION ---
+Select Priority [E = Emergency, N = Normal]: E
+
+[SUCCESS] Patient registered!
+  Token Number : 1
+  Priority     : EMERGENCY
+  Queue Count  : 1 / 10
+  FRONT Index  : 0   REAR Index : 0
+
+-------------------- MAIN MENU -------------------
+  1. Register Patient
+  2. Call Next Patient
+  3. View Waiting Queues
+  4. Exit
+--------------------------------------------------
+Enter your choice (1-4):
+        CS-226L COAL Lab | Irvine32 Build
+==================================================
+
+-------------------- MAIN MENU -------------------
+  1. Register Patient
+  2. Call Next Patient
+  3. View Waiting Queues
+  4. Exit
+--------------------------------------------------
+Enter your choice (1-4): 1
+
+--- PATIENT REGISTRATION ---
+Select Priority [E = Emergency, N = Normal]: E
+
+[SUCCESS] Patient registered!
+  Token Number : 1
+  Priority     : EMERGENCY
+  Queue Count  : 1 / 10
+  FRONT Index  : 0   REAR Index : 0
+
+-------------------- MAIN MENU -------------------
+  1. Register Patient
+  2. Call Next Patient
+  3. View Waiting Queues
+  4. Exit
+--------------------------------------------------
+Enter your choice (1-4): 1
+
+--- PATIENT REGISTRATION ---
+Select Priority [E = Emergency, N = Normal]:
+[SUCCESS] Patient registered!
+  Token Number : 1
+  Priority     : EMERGENCY
+  Queue Count  : 1 / 10
+  FRONT Index  : 0   REAR Index : 0
+
+-------------------- MAIN MENU -------------------
+  1. Register Patient
+  2. Call Next Patient
+  3. View Waiting Queues
+  4. Exit
+--------------------------------------------------
+Enter your choice (1-4): 1
+
+--- PATIENT REGISTRATION ---
+Select Priority [E = Emergency, N = Normal]: E
+
+[SUCCESS] Patient registered!
+  Token Number : 2
+  Priority     : EMERGENCY
+  Queue Count  : 2 / 10
+  FRONT Index  : 0   REAR Index : 1
+
+-------------------- MAIN MENU -------------------
+  1. Register Patient
+  2. Call Next Patient
+  3. View Waiting Queues
+  4. Exit
+--------------------------------------------------
+Enter your choice (1-4):
+  Queue Count  : 1 / 10
+  FRONT Index  : 0   REAR Index : 0
+
+-------------------- MAIN MENU -------------------
+  1. Register Patient
+  2. Call Next Patient
+  3. View Waiting Queues
+  4. Exit
+--------------------------------------------------
+Enter your choice (1-4): 1
+
+--- PATIENT REGISTRATION ---
+Select Priority [E = Emergency, N = Normal]: E
+
+[SUCCESS] Patient registered!
+  Token Number : 2
+  Priority     : EMERGENCY
+  Queue Count  : 2 / 10
+  FRONT Index  : 0   REAR Index : 1
+
+-------------------- MAIN MENU -------------------
+  1. Register Patient
+  2. Call Next Patient
+  3. View Waiting Queues
+  4. Exit
+--------------------------------------------------
+Enter your choice (1-4): 1
+
+--- PATIENT REGISTRATION ---
+Select Priority [E = Emergency, N = Normal]:
+[SUCCESS] Patient registered!
+  Token Number : 2
+  Priority     : EMERGENCY
+  Queue Count  : 2 / 10
+  FRONT Index  : 0   REAR Index : 1
+
+-------------------- MAIN MENU -------------------
+  1. Register Patient
+  2. Call Next Patient
+  3. View Waiting Queues
+  4. Exit
+--------------------------------------------------
+Enter your choice (1-4): 1
+
+--- PATIENT REGISTRATION ---
+Select Priority [E = Emergency, N = Normal]: E
+
+[SUCCESS] Patient registered!
+  Token Number : 3
+  Priority     : EMERGENCY
+  Queue Count  : 3 / 10
+  FRONT Index  : 0   REAR Index : 2
+
+-------------------- MAIN MENU -------------------
+  1. Register Patient
+  2. Call Next Patient
+  3. View Waiting Queues
+  4. Exit
+--------------------------------------------------
+Enter your choice (1-4):
+  Queue Count  : 2 / 10
+  FRONT Index  : 0   REAR Index : 1
+
+-------------------- MAIN MENU -------------------
+  1. Register Patient
+  2. Call Next Patient
+  3. View Waiting Queues
+  4. Exit
+--------------------------------------------------
+Enter your choice (1-4): 1
+
+--- PATIENT REGISTRATION ---
+Select Priority [E = Emergency, N = Normal]: E
+
+[SUCCESS] Patient registered!
+  Token Number : 3
+  Priority     : EMERGENCY
+  Queue Count  : 3 / 10
+  FRONT Index  : 0   REAR Index : 2
+
+-------------------- MAIN MENU -------------------
+  1. Register Patient
+  2. Call Next Patient
+  3. View Waiting Queues
+  4. Exit
+--------------------------------------------------
+Enter your choice (1-4): 1
+
+--- PATIENT REGISTRATION ---
+Select Priority [E = Emergency, N = Normal]:
+[SUCCESS] Patient registered!
+  Token Number : 3
+  Priority     : EMERGENCY
+  Queue Count  : 3 / 10
+  FRONT Index  : 0   REAR Index : 2
+
+-------------------- MAIN MENU -------------------
+  1. Register Patient
+  2. Call Next Patient
+  3. View Waiting Queues
+  4. Exit
+--------------------------------------------------
+Enter your choice (1-4): 1
+
+--- PATIENT REGISTRATION ---
+Select Priority [E = Emergency, N = Normal]: E
+
+[SUCCESS] Patient registered!
+  Token Number : 4
+  Priority     : EMERGENCY
+  Queue Count  : 4 / 10
+  FRONT Index  : 0   REAR Index : 3
+
+-------------------- MAIN MENU -------------------
+  1. Register Patient
+  2. Call Next Patient
+  3. View Waiting Queues
+  4. Exit
+--------------------------------------------------
+Enter your choice (1-4):
+  Queue Count  : 3 / 10
+  FRONT Index  : 0   REAR Index : 2
+
+-------------------- MAIN MENU -------------------
+  1. Register Patient
+  2. Call Next Patient
+  3. View Waiting Queues
+  4. Exit
+--------------------------------------------------
+Enter your choice (1-4): 1
+
+--- PATIENT REGISTRATION ---
+Select Priority [E = Emergency, N = Normal]: E
+
+[SUCCESS] Patient registered!
+  Token Number : 4
+  Priority     : EMERGENCY
+  Queue Count  : 4 / 10
+  FRONT Index  : 0   REAR Index : 3
+
+-------------------- MAIN MENU -------------------
+  1. Register Patient
+  2. Call Next Patient
+  3. View Waiting Queues
+  4. Exit
+--------------------------------------------------
+Enter your choice (1-4): 1
+
+--- PATIENT REGISTRATION ---
+Select Priority [E = Emergency, N = Normal]:
+[SUCCESS] Patient registered!
+  Token Number : 4
+  Priority     : EMERGENCY
+  Queue Count  : 4 / 10
+  FRONT Index  : 0   REAR Index : 3
+
+-------------------- MAIN MENU -------------------
+  1. Register Patient
+  2. Call Next Patient
+  3. View Waiting Queues
+  4. Exit
+--------------------------------------------------
+Enter your choice (1-4): 1
+
+--- PATIENT REGISTRATION ---
+Select Priority [E = Emergency, N = Normal]: E
+
+[SUCCESS] Patient registered!
+  Token Number : 5
+  Priority     : EMERGENCY
+  Queue Count  : 5 / 10
+  FRONT Index  : 0   REAR Index : 4
+
+-------------------- MAIN MENU -------------------
+  1. Register Patient
+  2. Call Next Patient
+  3. View Waiting Queues
+  4. Exit
+--------------------------------------------------
+Enter your choice (1-4):
+  Queue Count  : 4 / 10
+  FRONT Index  : 0   REAR Index : 3
+
+-------------------- MAIN MENU -------------------
+  1. Register Patient
+  2. Call Next Patient
+  3. View Waiting Queues
+  4. Exit
+--------------------------------------------------
+Enter your choice (1-4): 1
+
+--- PATIENT REGISTRATION ---
+Select Priority [E = Emergency, N = Normal]: E
+
+[SUCCESS] Patient registered!
+  Token Number : 5
+  Priority     : EMERGENCY
+  Queue Count  : 5 / 10
+  FRONT Index  : 0   REAR Index : 4
+
+-------------------- MAIN MENU -------------------
+  1. Register Patient
+  2. Call Next Patient
+  3. View Waiting Queues
+  4. Exit
+--------------------------------------------------
+Enter your choice (1-4): 1
+
+--- PATIENT REGISTRATION ---
+Select Priority [E = Emergency, N = Normal]:
+[SUCCESS] Patient registered!
+  Token Number : 5
+  Priority     : EMERGENCY
+  Queue Count  : 5 / 10
+  FRONT Index  : 0   REAR Index : 4
+
+-------------------- MAIN MENU -------------------
+  1. Register Patient
+  2. Call Next Patient
+  3. View Waiting Queues
+  4. Exit
+--------------------------------------------------
+Enter your choice (1-4): 1
+
+--- PATIENT REGISTRATION ---
+Select Priority [E = Emergency, N = Normal]: E
+
+[SUCCESS] Patient registered!
+  Token Number : 6
+  Priority     : EMERGENCY
+  Queue Count  : 6 / 10
+  FRONT Index  : 0   REAR Index : 5
+
+-------------------- MAIN MENU -------------------
+  1. Register Patient
+  2. Call Next Patient
+  3. View Waiting Queues
+  4. Exit
+--------------------------------------------------
+Enter your choice (1-4):
+  Queue Count  : 5 / 10
+  FRONT Index  : 0   REAR Index : 4
+
+-------------------- MAIN MENU -------------------
+  1. Register Patient
+  2. Call Next Patient
+  3. View Waiting Queues
+  4. Exit
+--------------------------------------------------
+Enter your choice (1-4): 1
+
+--- PATIENT REGISTRATION ---
+Select Priority [E = Emergency, N = Normal]: E
+
+[SUCCESS] Patient registered!
+  Token Number : 6
+  Priority     : EMERGENCY
+  Queue Count  : 6 / 10
+  FRONT Index  : 0   REAR Index : 5
+
+-------------------- MAIN MENU -------------------
+  1. Register Patient
+  2. Call Next Patient
+  3. View Waiting Queues
+  4. Exit
+--------------------------------------------------
+Enter your choice (1-4): 1
+
+--- PATIENT REGISTRATION ---
+Select Priority [E = Emergency, N = Normal]:
+[SUCCESS] Patient registered!
+  Token Number : 6
+  Priority     : EMERGENCY
+  Queue Count  : 6 / 10
+  FRONT Index  : 0   REAR Index : 5
+
+-------------------- MAIN MENU -------------------
+  1. Register Patient
+  2. Call Next Patient
+  3. View Waiting Queues
+  4. Exit
+--------------------------------------------------
+Enter your choice (1-4): 1
+
+--- PATIENT REGISTRATION ---
+Select Priority [E = Emergency, N = Normal]: E
+
+[SUCCESS] Patient registered!
+  Token Number : 7
+  Priority     : EMERGENCY
+  Queue Count  : 7 / 10
+  FRONT Index  : 0   REAR Index : 6
+
+-------------------- MAIN MENU -------------------
+  1. Register Patient
+  2. Call Next Patient
+  3. View Waiting Queues
+  4. Exit
+--------------------------------------------------
+Enter your choice (1-4):
+  Queue Count  : 6 / 10
+  FRONT Index  : 0   REAR Index : 5
+
+-------------------- MAIN MENU -------------------
+  1. Register Patient
+  2. Call Next Patient
+  3. View Waiting Queues
+  4. Exit
+--------------------------------------------------
+Enter your choice (1-4): 1
+
+--- PATIENT REGISTRATION ---
+Select Priority [E = Emergency, N = Normal]: E
+
+[SUCCESS] Patient registered!
+  Token Number : 7
+  Priority     : EMERGENCY
+  Queue Count  : 7 / 10
+  FRONT Index  : 0   REAR Index : 6
+
+-------------------- MAIN MENU -------------------
+  1. Register Patient
+  2. Call Next Patient
+  3. View Waiting Queues
+  4. Exit
+--------------------------------------------------
+Enter your choice (1-4): 1
+
+--- PATIENT REGISTRATION ---
+Select Priority [E = Emergency, N = Normal]:
+[SUCCESS] Patient registered!
+  Token Number : 7
+  Priority     : EMERGENCY
+  Queue Count  : 7 / 10
+  FRONT Index  : 0   REAR Index : 6
+
+-------------------- MAIN MENU -------------------
+  1. Register Patient
+  2. Call Next Patient
+  3. View Waiting Queues
+  4. Exit
+--------------------------------------------------
+Enter your choice (1-4): 1
+
+--- PATIENT REGISTRATION ---
+Select Priority [E = Emergency, N = Normal]: E
+
+[SUCCESS] Patient registered!
+  Token Number : 8
+  Priority     : EMERGENCY
+  Queue Count  : 8 / 10
+  FRONT Index  : 0   REAR Index : 7
+
+-------------------- MAIN MENU -------------------
+  1. Register Patient
+  2. Call Next Patient
+  3. View Waiting Queues
+  4. Exit
+--------------------------------------------------
+Enter your choice (1-4):
+  Queue Count  : 7 / 10
+  FRONT Index  : 0   REAR Index : 6
+
+-------------------- MAIN MENU -------------------
+  1. Register Patient
+  2. Call Next Patient
+  3. View Waiting Queues
+  4. Exit
+--------------------------------------------------
+Enter your choice (1-4): 1
+
+--- PATIENT REGISTRATION ---
+Select Priority [E = Emergency, N = Normal]: E
+
+[SUCCESS] Patient registered!
+  Token Number : 8
+  Priority     : EMERGENCY
+  Queue Count  : 8 / 10
+  FRONT Index  : 0   REAR Index : 7
+
+-------------------- MAIN MENU -------------------
+  1. Register Patient
+  2. Call Next Patient
+  3. View Waiting Queues
+  4. Exit
+--------------------------------------------------
+Enter your choice (1-4): 1
+
+--- PATIENT REGISTRATION ---
+Select Priority [E = Emergency, N = Normal]:
+[SUCCESS] Patient registered!
+  Token Number : 8
+  Priority     : EMERGENCY
+  Queue Count  : 8 / 10
+  FRONT Index  : 0   REAR Index : 7
+
+-------------------- MAIN MENU -------------------
+  1. Register Patient
+  2. Call Next Patient
+  3. View Waiting Queues
+  4. Exit
+--------------------------------------------------
+Enter your choice (1-4): 1
+
+--- PATIENT REGISTRATION ---
+Select Priority [E = Emergency, N = Normal]: E
+
+[SUCCESS] Patient registered!
+  Token Number : 9
+  Priority     : EMERGENCY
+  Queue Count  : 9 / 10
+  FRONT Index  : 0   REAR Index : 8
+
+-------------------- MAIN MENU -------------------
+  1. Register Patient
+  2. Call Next Patient
+  3. View Waiting Queues
+  4. Exit
+--------------------------------------------------
+Enter your choice (1-4):
+  Queue Count  : 8 / 10
+  FRONT Index  : 0   REAR Index : 7
+
+-------------------- MAIN MENU -------------------
+  1. Register Patient
+  2. Call Next Patient
+  3. View Waiting Queues
+  4. Exit
+--------------------------------------------------
+Enter your choice (1-4): 1
+
+--- PATIENT REGISTRATION ---
+Select Priority [E = Emergency, N = Normal]: E
+
+[SUCCESS] Patient registered!
+  Token Number : 9
+  Priority     : EMERGENCY
+  Queue Count  : 9 / 10
+  FRONT Index  : 0   REAR Index : 8
+
+-------------------- MAIN MENU -------------------
+  1. Register Patient
+  2. Call Next Patient
+  3. View Waiting Queues
+  4. Exit
+--------------------------------------------------
+Enter your choice (1-4): 1
+
+--- PATIENT REGISTRATION ---
+Select Priority [E = Emergency, N = Normal]:
+[SUCCESS] Patient registered!
+  Token Number : 9
+  Priority     : EMERGENCY
+  Queue Count  : 9 / 10
+  FRONT Index  : 0   REAR Index : 8
+
+-------------------- MAIN MENU -------------------
+  1. Register Patient
+  2. Call Next Patient
+  3. View Waiting Queues
+  4. Exit
+--------------------------------------------------
+Enter your choice (1-4): 1
+
+--- PATIENT REGISTRATION ---
+Select Priority [E = Emergency, N = Normal]: E
+
+[SUCCESS] Patient registered!
+  Token Number : 10
+  Priority     : EMERGENCY
+  Queue Count  : 10 / 10
+  FRONT Index  : 0   REAR Index : 9
+
+-------------------- MAIN MENU -------------------
+  1. Register Patient
+  2. Call Next Patient
+  3. View Waiting Queues
+  4. Exit
+--------------------------------------------------
+Enter your choice (1-4):
+  Queue Count  : 9 / 10
+  FRONT Index  : 0   REAR Index : 8
+
+-------------------- MAIN MENU -------------------
+  1. Register Patient
+  2. Call Next Patient
+  3. View Waiting Queues
+  4. Exit
+--------------------------------------------------
+Enter your choice (1-4): 1
+
+--- PATIENT REGISTRATION ---
+Select Priority [E = Emergency, N = Normal]: E
+
+[SUCCESS] Patient registered!
+  Token Number : 10
+  Priority     : EMERGENCY
+  Queue Count  : 10 / 10
+  FRONT Index  : 0   REAR Index : 9
+
+-------------------- MAIN MENU -------------------
+  1. Register Patient
+  2. Call Next Patient
+  3. View Waiting Queues
+  4. Exit
+--------------------------------------------------
+Enter your choice (1-4): 1
+
+--- PATIENT REGISTRATION ---
+Select Priority [E = Emergency, N = Normal]:
+
+--- PATIENT REGISTRATION ---
+Select Priority [E = Emergency, N = Normal]: E
+
+[SUCCESS] Patient registered!
+  Token Number : 10
+  Priority     : EMERGENCY
+  Queue Count  : 10 / 10
+  FRONT Index  : 0   REAR Index : 9
+
+-------------------- MAIN MENU -------------------
+  1. Register Patient
+  2. Call Next Patient
+  3. View Waiting Queues
+  4. Exit
+--------------------------------------------------
+Enter your choice (1-4): 1
+
+--- PATIENT REGISTRATION ---
+Select Priority [E = Emergency, N = Normal]: E
+
+[FULL] Emergency queue is full (10/10)! No token added.
+
+-------------------- MAIN MENU -------------------
+  1. Register Patient
+  2. Call Next Patient
+  3. View Waiting Queues
+  4. Exit
+--------------------------------------------------
+Enter your choice (1-4):
+  4. Exit
+--------------------------------------------------
+Enter your choice (1-4): 1
+
+--- PATIENT REGISTRATION ---
+Select Priority [E = Emergency, N = Normal]: E
+
+[FULL] Emergency queue is full (10/10)! No token added.
+
+-------------------- MAIN MENU -------------------
+  1. Register Patient
+  2. Call Next Patient
+  3. View Waiting Queues
+  4. Exit
+--------------------------------------------------
+Enter your choice (1-4): 3
+
+--- WAITING QUEUES (FIFO ORDER) ---
+Emergency Queue (Count: 10/10 | F:0 R:9): 1 2 3 4 5 6 7 8 9 10
+Normal Queue    (Count: 0/10 | F:0 R:0): [Empty]
+
+Total Patients Served: 0
+
+-------------------- MAIN MENU -------------------
+  1. Register Patient
+  2. Call Next Patient
+  3. View Waiting Queues
+  4. Exit
+--------------------------------------------------
+Enter your choice (1-4):
+
+[FULL] Emergency queue is full (10/10)! No token added.
+
+-------------------- MAIN MENU -------------------
+  1. Register Patient
+  2. Call Next Patient
+  3. View Waiting Queues
+  4. Exit
+--------------------------------------------------
+Enter your choice (1-4): 3
+
+--- WAITING QUEUES (FIFO ORDER) ---
+Emergency Queue (Count: 10/10 | F:0 R:9): 1 2 3 4 5 6 7 8 9 10
+Normal Queue    (Count: 0/10 | F:0 R:0): [Empty]
+
+Total Patients Served: 0
+
+-------------------- MAIN MENU -------------------
+  1. Register Patient
+  2. Call Next Patient
+  3. View Waiting Queues
+  4. Exit
+--------------------------------------------------
+Enter your choice (1-4): 4
+
+==================================================
+  Thank you for using Hospital Queue System.
+  Session ended cleanly.
+==================================================
+
+=== SESSION D - NORMAL FULL (exit=0) ===
+==================================================
+      AIR UNIVERSITY - HOSPITAL QUEUE SYSTEM
+        CS-226L COAL Lab | Irvine32 Build
+==================================================
+
+-------------------- MAIN MENU -------------------
+  1. Register Patient
+  2. Call Next Patient
+  3. View Waiting Queues
+  4. Exit
+--------------------------------------------------
+Enter your choice (1-4):
+==================================================
+      AIR UNIVERSITY - HOSPITAL QUEUE SYSTEM
+        CS-226L COAL Lab | Irvine32 Build
+==================================================
+
+-------------------- MAIN MENU -------------------
+  1. Register Patient
+  2. Call Next Patient
+  3. View Waiting Queues
+  4. Exit
+--------------------------------------------------
+Enter your choice (1-4): 1
+
+--- PATIENT REGISTRATION ---
+Select Priority [E = Emergency, N = Normal]:
+==================================================
+      AIR UNIVERSITY - HOSPITAL QUEUE SYSTEM
+        CS-226L COAL Lab | Irvine32 Build
+==================================================
+
+-------------------- MAIN MENU -------------------
+  1. Register Patient
+  2. Call Next Patient
+  3. View Waiting Queues
+  4. Exit
+--------------------------------------------------
+Enter your choice (1-4): 1
+
+--- PATIENT REGISTRATION ---
+Select Priority [E = Emergency, N = Normal]: N
+
+[SUCCESS] Patient registered!
+  Token Number : 1
+  Priority     : NORMAL
+  Queue Count  : 1 / 10
+  FRONT Index  : 0   REAR Index : 0
+
+-------------------- MAIN MENU -------------------
+  1. Register Patient
+  2. Call Next Patient
+  3. View Waiting Queues
+  4. Exit
+--------------------------------------------------
+Enter your choice (1-4):
+        CS-226L COAL Lab | Irvine32 Build
+==================================================
+
+-------------------- MAIN MENU -------------------
+  1. Register Patient
+  2. Call Next Patient
+  3. View Waiting Queues
+  4. Exit
+--------------------------------------------------
+Enter your choice (1-4): 1
+
+--- PATIENT REGISTRATION ---
+Select Priority [E = Emergency, N = Normal]: N
+
+[SUCCESS] Patient registered!
+  Token Number : 1
+  Priority     : NORMAL
+  Queue Count  : 1 / 10
+  FRONT Index  : 0   REAR Index : 0
+
+-------------------- MAIN MENU -------------------
+  1. Register Patient
+  2. Call Next Patient
+  3. View Waiting Queues
+  4. Exit
+--------------------------------------------------
+Enter your choice (1-4): 1
+
+--- PATIENT REGISTRATION ---
+Select Priority [E = Emergency, N = Normal]:
+[SUCCESS] Patient registered!
+  Token Number : 1
+  Priority     : NORMAL
+  Queue Count  : 1 / 10
+  FRONT Index  : 0   REAR Index : 0
+
+-------------------- MAIN MENU -------------------
+  1. Register Patient
+  2. Call Next Patient
+  3. View Waiting Queues
+  4. Exit
+--------------------------------------------------
+Enter your choice (1-4): 1
+
+--- PATIENT REGISTRATION ---
+Select Priority [E = Emergency, N = Normal]: N
+
+[SUCCESS] Patient registered!
+  Token Number : 2
+  Priority     : NORMAL
+  Queue Count  : 2 / 10
+  FRONT Index  : 0   REAR Index : 1
+
+-------------------- MAIN MENU -------------------
+  1. Register Patient
+  2. Call Next Patient
+  3. View Waiting Queues
+  4. Exit
+--------------------------------------------------
+Enter your choice (1-4):
+  Queue Count  : 1 / 10
+  FRONT Index  : 0   REAR Index : 0
+
+-------------------- MAIN MENU -------------------
+  1. Register Patient
+  2. Call Next Patient
+  3. View Waiting Queues
+  4. Exit
+--------------------------------------------------
+Enter your choice (1-4): 1
+
+--- PATIENT REGISTRATION ---
+Select Priority [E = Emergency, N = Normal]: N
+
+[SUCCESS] Patient registered!
+  Token Number : 2
+  Priority     : NORMAL
+  Queue Count  : 2 / 10
+  FRONT Index  : 0   REAR Index : 1
+
+-------------------- MAIN MENU -------------------
+  1. Register Patient
+  2. Call Next Patient
+  3. View Waiting Queues
+  4. Exit
+--------------------------------------------------
+Enter your choice (1-4): 1
+
+--- PATIENT REGISTRATION ---
+Select Priority [E = Emergency, N = Normal]:
+[SUCCESS] Patient registered!
+  Token Number : 2
+  Priority     : NORMAL
+  Queue Count  : 2 / 10
+  FRONT Index  : 0   REAR Index : 1
+
+-------------------- MAIN MENU -------------------
+  1. Register Patient
+  2. Call Next Patient
+  3. View Waiting Queues
+  4. Exit
+--------------------------------------------------
+Enter your choice (1-4): 1
+
+--- PATIENT REGISTRATION ---
+Select Priority [E = Emergency, N = Normal]: N
+
+[SUCCESS] Patient registered!
+  Token Number : 3
+  Priority     : NORMAL
+  Queue Count  : 3 / 10
+  FRONT Index  : 0   REAR Index : 2
+
+-------------------- MAIN MENU -------------------
+  1. Register Patient
+  2. Call Next Patient
+  3. View Waiting Queues
+  4. Exit
+--------------------------------------------------
+Enter your choice (1-4):
+  Queue Count  : 2 / 10
+  FRONT Index  : 0   REAR Index : 1
+
+-------------------- MAIN MENU -------------------
+  1. Register Patient
+  2. Call Next Patient
+  3. View Waiting Queues
+  4. Exit
+--------------------------------------------------
+Enter your choice (1-4): 1
+
+--- PATIENT REGISTRATION ---
+Select Priority [E = Emergency, N = Normal]: N
+
+[SUCCESS] Patient registered!
+  Token Number : 3
+  Priority     : NORMAL
+  Queue Count  : 3 / 10
+  FRONT Index  : 0   REAR Index : 2
+
+-------------------- MAIN MENU -------------------
+  1. Register Patient
+  2. Call Next Patient
+  3. View Waiting Queues
+  4. Exit
+--------------------------------------------------
+Enter your choice (1-4): 1
+
+--- PATIENT REGISTRATION ---
+Select Priority [E = Emergency, N = Normal]:
+[SUCCESS] Patient registered!
+  Token Number : 3
+  Priority     : NORMAL
+  Queue Count  : 3 / 10
+  FRONT Index  : 0   REAR Index : 2
+
+-------------------- MAIN MENU -------------------
+  1. Register Patient
+  2. Call Next Patient
+  3. View Waiting Queues
+  4. Exit
+--------------------------------------------------
+Enter your choice (1-4): 1
+
+--- PATIENT REGISTRATION ---
+Select Priority [E = Emergency, N = Normal]: N
+
+[SUCCESS] Patient registered!
+  Token Number : 4
+  Priority     : NORMAL
+  Queue Count  : 4 / 10
+  FRONT Index  : 0   REAR Index : 3
+
+-------------------- MAIN MENU -------------------
+  1. Register Patient
+  2. Call Next Patient
+  3. View Waiting Queues
+  4. Exit
+--------------------------------------------------
+Enter your choice (1-4):
+  Queue Count  : 3 / 10
+  FRONT Index  : 0   REAR Index : 2
+
+-------------------- MAIN MENU -------------------
+  1. Register Patient
+  2. Call Next Patient
+  3. View Waiting Queues
+  4. Exit
+--------------------------------------------------
+Enter your choice (1-4): 1
+
+--- PATIENT REGISTRATION ---
+Select Priority [E = Emergency, N = Normal]: N
+
+[SUCCESS] Patient registered!
+  Token Number : 4
+  Priority     : NORMAL
+  Queue Count  : 4 / 10
+  FRONT Index  : 0   REAR Index : 3
+
+-------------------- MAIN MENU -------------------
+  1. Register Patient
+  2. Call Next Patient
+  3. View Waiting Queues
+  4. Exit
+--------------------------------------------------
+Enter your choice (1-4): 1
+
+--- PATIENT REGISTRATION ---
+Select Priority [E = Emergency, N = Normal]:
+[SUCCESS] Patient registered!
+  Token Number : 4
+  Priority     : NORMAL
+  Queue Count  : 4 / 10
+  FRONT Index  : 0   REAR Index : 3
+
+-------------------- MAIN MENU -------------------
+  1. Register Patient
+  2. Call Next Patient
+  3. View Waiting Queues
+  4. Exit
+--------------------------------------------------
+Enter your choice (1-4): 1
+
+--- PATIENT REGISTRATION ---
+Select Priority [E = Emergency, N = Normal]: N
+
+[SUCCESS] Patient registered!
+  Token Number : 5
+  Priority     : NORMAL
+  Queue Count  : 5 / 10
+  FRONT Index  : 0   REAR Index : 4
+
+-------------------- MAIN MENU -------------------
+  1. Register Patient
+  2. Call Next Patient
+  3. View Waiting Queues
+  4. Exit
+--------------------------------------------------
+Enter your choice (1-4):
+  Queue Count  : 4 / 10
+  FRONT Index  : 0   REAR Index : 3
+
+-------------------- MAIN MENU -------------------
+  1. Register Patient
+  2. Call Next Patient
+  3. View Waiting Queues
+  4. Exit
+--------------------------------------------------
+Enter your choice (1-4): 1
+
+--- PATIENT REGISTRATION ---
+Select Priority [E = Emergency, N = Normal]: N
+
+[SUCCESS] Patient registered!
+  Token Number : 5
+  Priority     : NORMAL
+  Queue Count  : 5 / 10
+  FRONT Index  : 0   REAR Index : 4
+
+-------------------- MAIN MENU -------------------
+  1. Register Patient
+  2. Call Next Patient
+  3. View Waiting Queues
+  4. Exit
+--------------------------------------------------
+Enter your choice (1-4): 1
+
+--- PATIENT REGISTRATION ---
+Select Priority [E = Emergency, N = Normal]:
+[SUCCESS] Patient registered!
+  Token Number : 5
+  Priority     : NORMAL
+  Queue Count  : 5 / 10
+  FRONT Index  : 0   REAR Index : 4
+
+-------------------- MAIN MENU -------------------
+  1. Register Patient
+  2. Call Next Patient
+  3. View Waiting Queues
+  4. Exit
+--------------------------------------------------
+Enter your choice (1-4): 1
+
+--- PATIENT REGISTRATION ---
+Select Priority [E = Emergency, N = Normal]: N
+
+[SUCCESS] Patient registered!
+  Token Number : 6
+  Priority     : NORMAL
+  Queue Count  : 6 / 10
+  FRONT Index  : 0   REAR Index : 5
+
+-------------------- MAIN MENU -------------------
+  1. Register Patient
+  2. Call Next Patient
+  3. View Waiting Queues
+  4. Exit
+--------------------------------------------------
+Enter your choice (1-4):
+  Queue Count  : 5 / 10
+  FRONT Index  : 0   REAR Index : 4
+
+-------------------- MAIN MENU -------------------
+  1. Register Patient
+  2. Call Next Patient
+  3. View Waiting Queues
+  4. Exit
+--------------------------------------------------
+Enter your choice (1-4): 1
+
+--- PATIENT REGISTRATION ---
+Select Priority [E = Emergency, N = Normal]: N
+
+[SUCCESS] Patient registered!
+  Token Number : 6
+  Priority     : NORMAL
+  Queue Count  : 6 / 10
+  FRONT Index  : 0   REAR Index : 5
+
+-------------------- MAIN MENU -------------------
+  1. Register Patient
+  2. Call Next Patient
+  3. View Waiting Queues
+  4. Exit
+--------------------------------------------------
+Enter your choice (1-4): 1
+
+--- PATIENT REGISTRATION ---
+Select Priority [E = Emergency, N = Normal]:
+[SUCCESS] Patient registered!
+  Token Number : 6
+  Priority     : NORMAL
+  Queue Count  : 6 / 10
+  FRONT Index  : 0   REAR Index : 5
+
+-------------------- MAIN MENU -------------------
+  1. Register Patient
+  2. Call Next Patient
+  3. View Waiting Queues
+  4. Exit
+--------------------------------------------------
+Enter your choice (1-4): 1
+
+--- PATIENT REGISTRATION ---
+Select Priority [E = Emergency, N = Normal]: N
+
+[SUCCESS] Patient registered!
+  Token Number : 7
+  Priority     : NORMAL
+  Queue Count  : 7 / 10
+  FRONT Index  : 0   REAR Index : 6
+
+-------------------- MAIN MENU -------------------
+  1. Register Patient
+  2. Call Next Patient
+  3. View Waiting Queues
+  4. Exit
+--------------------------------------------------
+Enter your choice (1-4):
+  Queue Count  : 6 / 10
+  FRONT Index  : 0   REAR Index : 5
+
+-------------------- MAIN MENU -------------------
+  1. Register Patient
+  2. Call Next Patient
+  3. View Waiting Queues
+  4. Exit
+--------------------------------------------------
+Enter your choice (1-4): 1
+
+--- PATIENT REGISTRATION ---
+Select Priority [E = Emergency, N = Normal]: N
+
+[SUCCESS] Patient registered!
+  Token Number : 7
+  Priority     : NORMAL
+  Queue Count  : 7 / 10
+  FRONT Index  : 0   REAR Index : 6
+
+-------------------- MAIN MENU -------------------
+  1. Register Patient
+  2. Call Next Patient
+  3. View Waiting Queues
+  4. Exit
+--------------------------------------------------
+Enter your choice (1-4): 1
+
+--- PATIENT REGISTRATION ---
+Select Priority [E = Emergency, N = Normal]:
+[SUCCESS] Patient registered!
+  Token Number : 7
+  Priority     : NORMAL
+  Queue Count  : 7 / 10
+  FRONT Index  : 0   REAR Index : 6
+
+-------------------- MAIN MENU -------------------
+  1. Register Patient
+  2. Call Next Patient
+  3. View Waiting Queues
+  4. Exit
+--------------------------------------------------
+Enter your choice (1-4): 1
+
+--- PATIENT REGISTRATION ---
+Select Priority [E = Emergency, N = Normal]: N
+
+[SUCCESS] Patient registered!
+  Token Number : 8
+  Priority     : NORMAL
+  Queue Count  : 8 / 10
+  FRONT Index  : 0   REAR Index : 7
+
+-------------------- MAIN MENU -------------------
+  1. Register Patient
+  2. Call Next Patient
+  3. View Waiting Queues
+  4. Exit
+--------------------------------------------------
+Enter your choice (1-4):
+  Queue Count  : 7 / 10
+  FRONT Index  : 0   REAR Index : 6
+
+-------------------- MAIN MENU -------------------
+  1. Register Patient
+  2. Call Next Patient
+  3. View Waiting Queues
+  4. Exit
+--------------------------------------------------
+Enter your choice (1-4): 1
+
+--- PATIENT REGISTRATION ---
+Select Priority [E = Emergency, N = Normal]: N
+
+[SUCCESS] Patient registered!
+  Token Number : 8
+  Priority     : NORMAL
+  Queue Count  : 8 / 10
+  FRONT Index  : 0   REAR Index : 7
+
+-------------------- MAIN MENU -------------------
+  1. Register Patient
+  2. Call Next Patient
+  3. View Waiting Queues
+  4. Exit
+--------------------------------------------------
+Enter your choice (1-4): 1
+
+--- PATIENT REGISTRATION ---
+Select Priority [E = Emergency, N = Normal]:
+[SUCCESS] Patient registered!
+  Token Number : 8
+  Priority     : NORMAL
+  Queue Count  : 8 / 10
+  FRONT Index  : 0   REAR Index : 7
+
+-------------------- MAIN MENU -------------------
+  1. Register Patient
+  2. Call Next Patient
+  3. View Waiting Queues
+  4. Exit
+--------------------------------------------------
+Enter your choice (1-4): 1
+
+--- PATIENT REGISTRATION ---
+Select Priority [E = Emergency, N = Normal]: N
+
+[SUCCESS] Patient registered!
+  Token Number : 9
+  Priority     : NORMAL
+  Queue Count  : 9 / 10
+  FRONT Index  : 0   REAR Index : 8
+
+-------------------- MAIN MENU -------------------
+  1. Register Patient
+  2. Call Next Patient
+  3. View Waiting Queues
+  4. Exit
+--------------------------------------------------
+Enter your choice (1-4):
+  Queue Count  : 8 / 10
+  FRONT Index  : 0   REAR Index : 7
+
+-------------------- MAIN MENU -------------------
+  1. Register Patient
+  2. Call Next Patient
+  3. View Waiting Queues
+  4. Exit
+--------------------------------------------------
+Enter your choice (1-4): 1
+
+--- PATIENT REGISTRATION ---
+Select Priority [E = Emergency, N = Normal]: N
+
+[SUCCESS] Patient registered!
+  Token Number : 9
+  Priority     : NORMAL
+  Queue Count  : 9 / 10
+  FRONT Index  : 0   REAR Index : 8
+
+-------------------- MAIN MENU -------------------
+  1. Register Patient
+  2. Call Next Patient
+  3. View Waiting Queues
+  4. Exit
+--------------------------------------------------
+Enter your choice (1-4): 1
+
+--- PATIENT REGISTRATION ---
+Select Priority [E = Emergency, N = Normal]:
+[SUCCESS] Patient registered!
+  Token Number : 9
+  Priority     : NORMAL
+  Queue Count  : 9 / 10
+  FRONT Index  : 0   REAR Index : 8
+
+-------------------- MAIN MENU -------------------
+  1. Register Patient
+  2. Call Next Patient
+  3. View Waiting Queues
+  4. Exit
+--------------------------------------------------
+Enter your choice (1-4): 1
+
+--- PATIENT REGISTRATION ---
+Select Priority [E = Emergency, N = Normal]: N
+
+[SUCCESS] Patient registered!
+  Token Number : 10
+  Priority     : NORMAL
+  Queue Count  : 10 / 10
+  FRONT Index  : 0   REAR Index : 9
+
+-------------------- MAIN MENU -------------------
+  1. Register Patient
+  2. Call Next Patient
+  3. View Waiting Queues
+  4. Exit
+--------------------------------------------------
+Enter your choice (1-4):
+  Queue Count  : 9 / 10
+  FRONT Index  : 0   REAR Index : 8
+
+-------------------- MAIN MENU -------------------
+  1. Register Patient
+  2. Call Next Patient
+  3. View Waiting Queues
+  4. Exit
+--------------------------------------------------
+Enter your choice (1-4): 1
+
+--- PATIENT REGISTRATION ---
+Select Priority [E = Emergency, N = Normal]: N
+
+[SUCCESS] Patient registered!
+  Token Number : 10
+  Priority     : NORMAL
+  Queue Count  : 10 / 10
+  FRONT Index  : 0   REAR Index : 9
+
+-------------------- MAIN MENU -------------------
+  1. Register Patient
+  2. Call Next Patient
+  3. View Waiting Queues
+  4. Exit
+--------------------------------------------------
+Enter your choice (1-4): 1
+
+--- PATIENT REGISTRATION ---
+Select Priority [E = Emergency, N = Normal]:
+
+--- PATIENT REGISTRATION ---
+Select Priority [E = Emergency, N = Normal]: N
+
+[SUCCESS] Patient registered!
+  Token Number : 10
+  Priority     : NORMAL
+  Queue Count  : 10 / 10
+  FRONT Index  : 0   REAR Index : 9
+
+-------------------- MAIN MENU -------------------
+  1. Register Patient
+  2. Call Next Patient
+  3. View Waiting Queues
+  4. Exit
+--------------------------------------------------
+Enter your choice (1-4): 1
+
+--- PATIENT REGISTRATION ---
+Select Priority [E = Emergency, N = Normal]: N
+
+[FULL] Normal queue is full (10/10)! No token added.
+
+-------------------- MAIN MENU -------------------
+  1. Register Patient
+  2. Call Next Patient
+  3. View Waiting Queues
+  4. Exit
+--------------------------------------------------
+Enter your choice (1-4):
+  4. Exit
+--------------------------------------------------
+Enter your choice (1-4): 1
+
+--- PATIENT REGISTRATION ---
+Select Priority [E = Emergency, N = Normal]: N
+
+[FULL] Normal queue is full (10/10)! No token added.
+
+-------------------- MAIN MENU -------------------
+  1. Register Patient
+  2. Call Next Patient
+  3. View Waiting Queues
+  4. Exit
+--------------------------------------------------
+Enter your choice (1-4): 3
+
+--- WAITING QUEUES (FIFO ORDER) ---
+Emergency Queue (Count: 0/10 | F:0 R:0): [Empty]
+Normal Queue    (Count: 10/10 | F:0 R:9): 1 2 3 4 5 6 7 8 9 10
+
+Total Patients Served: 0
+
+-------------------- MAIN MENU -------------------
+  1. Register Patient
+  2. Call Next Patient
+  3. View Waiting Queues
+  4. Exit
+--------------------------------------------------
+Enter your choice (1-4):
+
+[FULL] Normal queue is full (10/10)! No token added.
+
+-------------------- MAIN MENU -------------------
+  1. Register Patient
+  2. Call Next Patient
+  3. View Waiting Queues
+  4. Exit
+--------------------------------------------------
+Enter your choice (1-4): 3
+
+--- WAITING QUEUES (FIFO ORDER) ---
+Emergency Queue (Count: 0/10 | F:0 R:0): [Empty]
+Normal Queue    (Count: 10/10 | F:0 R:9): 1 2 3 4 5 6 7 8 9 10
+
+Total Patients Served: 0
+
+-------------------- MAIN MENU -------------------
+  1. Register Patient
+  2. Call Next Patient
+  3. View Waiting Queues
+  4. Exit
+--------------------------------------------------
+Enter your choice (1-4): 4
+
+==================================================
+  Thank you for using Hospital Queue System.
+  Session ended cleanly.
+==================================================

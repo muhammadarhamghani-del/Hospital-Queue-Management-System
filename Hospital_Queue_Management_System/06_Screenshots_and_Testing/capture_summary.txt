@@ -1,0 +1,12 @@
+RESULTS:
+  T1: PASS
+  T2: PASS
+  T3: PASS
+  T4: PASS
+  T5: PASS
+  T6: PASS
+  T7: PASS
+  T8: PASS
+
+Exit codes: A=0, B=0, C=0, D=0
+Log length: A=29 lines, B=29 lines, C=29 lines, D=29 lines

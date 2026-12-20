@@ -1,0 +1,32 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Assemble & Link Pure 8086 (Hospital_Queue_Management.asm)",
+      "type": "shell",
+      "command": "powershell",
+      "args": [
+        "-NoProfile",
+        "-Command",
+        "$ml='C:\\Program Files\\Microsoft Visual Studio\\18\\Community\\VC\\Tools\\MSVC\\14.51.36231\\bin\\Hostx86\\x86\\ml.exe'; & $ml /nologo /c /omf '01_Source_Code\\Hospital_Queue_Management.asm'; & 'C:\\Irvine\\link16.exe' /nologo 'Hospital_Queue_Management.obj,Hospital_Queue_Management.exe,NUL,;'"
+      ],
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Assemble & Link Optional Irvine16 Reference",
+      "type": "shell",
+      "command": "powershell",
+      "args": [
+        "-NoProfile",
+        "-Command",
+        "$env:INCLUDE='C:\\Irvine'; $env:LIB='C:\\Irvine'; $ml='C:\\Program Files\\Microsoft Visual Studio\\18\\Community\\VC\\Tools\\MSVC\\14.51.36231\\bin\\Hostx86\\x86\\ml.exe'; & $ml /nologo /c /omf /I 'C:\\Irvine' '01_Source_Code\\Optional_Irvine16_Reference\\Hospital_Queue_Management_Irvine16.asm'; & 'C:\\Irvine\\link16.exe' /nologo 'Hospital_Queue_Management_Irvine16.obj,Hospital_Queue_Management_Irvine16.exe,NUL,C:\\Irvine\\Irvine16.lib;'"
+      ],
+      "group": "build",
+      "problemMatcher": []
+    }
+  ]
+}
